@@ -11,6 +11,7 @@ const read = name => fs.readFile(path.join(site, name), 'utf8');
 const json = data => JSON.stringify(data, null, 2) + '\n';
 const safeJson = data => JSON.stringify(data).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 const hash = data => crypto.createHash('sha256').update(data).digest('hex');
+const terminology = text => text.replaceAll('先退錫，再退鐵', '先退焊錫，再退烙鐵').replaceAll('焊錫絲', '焊錫').replaceAll('錫線', '焊錫').replaceAll('退鐵', '退烙鐵');
 const taipei = iso => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(iso)) + ' Asia/Taipei';
 function once(text, needle, replacement) {
   assert.equal(text.split(needle).length - 1, 1, 'Expected one occurrence: ' + needle.slice(0, 90));
@@ -39,7 +40,7 @@ catch (error) {
   };
   await fs.writeFile(releaseFile, json(release), 'utf8');
 }
-assert.equal(release.courseVersion, '1.3.0');
+assert.equal(release.courseVersion, '1.3.1');
 const css = await fs.readFile(path.join(root, 'src', 'p11-animation.css'), 'utf8');
 const js = await fs.readFile(path.join(root, 'src', 'p11-animation.js'), 'utf8');
 new vm.Script(js);
@@ -88,6 +89,7 @@ p11.notesHtml = [
   '<p><em>來源：CH02PPT 原投影片 P27～29；原圖保留。動畫由本教材重新繪製，流動範圍與時間為教學示意，非實測數據。</em></p>',
   '<p>補充依據：<a href="https://handa-craft.hakko.com/support/good-soldering.html">HAKKO：基本焊接與移開順序</a>、<a href="https://handa-craft.hakko.com/support/soldering-failures.html">HAKKO：過熱與焊接失敗案例</a>（查核：2026-12-09；連結需網路）</p>'
 ].join('');
+for (const page of book.pages) page.notesHtml = terminology(page.notesHtml);
 
 const engine = { version: release.engineVersion, deployedAt: release.builtAt, source: release.source, sourceUtc: release.builtUtc };
 html = html.replace(/<script id="bookData" type="application\/json">[\s\S]*?<\/script>/, '<script id="bookData" type="application/json">' + safeJson({ book, teaching: true, fresh: false }) + '</script>');
@@ -96,7 +98,7 @@ function stampCourse(text) {
   return text.replace(/引擎發行時間：\d{4}-\d\d-\d\d \d\d:\d\d Asia\/Taipei/g, '引擎發行時間：' + release.builtAt)
     .replace(/教材建置時間：\d{4}-\d\d-\d\d \d\d:\d\d Asia\/Taipei/g, '教材建置時間：' + release.builtAt);
 }
-html = stampCourse(html);
+html = terminology(stampCourse(html));
 const scriptCore = html.slice(html.indexOf('const TutorialCore ='), html.indexOf('(() => {\n"use strict";\nconst C = TutorialCore'));
 const sandbox = { module: { exports: {} }, TextEncoder, Uint8Array, Uint32Array, DataView };
 vm.runInNewContext(scriptCore, sandbox);
@@ -109,27 +111,27 @@ manifest.courseBuiltAt = release.builtAt;
 manifest.builtUtc = release.builtUtc;
 manifest.clockSource = release.source;
 manifest.engine = engine;
-manifest.previousCourseVersion = '1.2.1';
+manifest.previousCourseVersion = release.previousCourseVersion || '1.3.0';
 manifest.previousCourseBuiltAt = release.previousCourseBuiltAt;
 manifest.previousEngine = release.previousEngine;
 manifest.previousCoursePatch = release.previousCoursePatch;
 manifest.previousEnginePatch = release.previousEnginePatch;
-manifest.coursePatch = { changedPages: [11], pageId: 'five-actions', reason: 'Add solder-flow animation: wire withdrawal, observation and wetting-dependent iron withdrawal', engineUnchanged: false };
-manifest.enginePatch = { baselineSha256: release.baselineHtmlSha256, baselineCommit: release.baselineCommit, reason: 'Preserve animation metadata through import, copy, reorder and offline export; stop playback when leaving page' };
+manifest.coursePatch = { changedPages: [11, 13, 14], pageId: 'five-actions', reason: 'Use consistent full Chinese terms for solder and soldering iron; animation timing unchanged', engineUnchanged: false };
+manifest.enginePatch = { baselineSha256: release.baselineHtmlSha256, baselineCommit: release.baselineCommit, reason: 'Terminology-only animation labels and captions; playback model unchanged' };
 manifest.animation = { pageId: 'five-actions', type: 'soldering-wetting-v1', scenarios: ['normal', 'slow'], observationSeconds: '2–3 seconds in the normal demonstration; wetting governs withdrawal', notMeasuredPhysics: true, references: ['https://handa-craft.hakko.com/support/good-soldering.html', 'https://handa-craft.hakko.com/support/soldering-failures.html'], checkedDate: '2026-12-09' };
 
 let guide = await read('使用說明.html');
-guide = stampCourse(guide).replace(/｜教材 1\.2\.1/g, '｜教材 1.3.0').replace(/教材版本：1\.2\.1/g, '教材版本：1.3.0');
-guide = guide.replace(/<li>沿用教學HTML引擎1\.2\.0-soldering；[\s\S]*?<\/li>/, '<li>教學HTML引擎 ' + engine.version + '；引擎發行與教材建置：' + release.builtAt + '。網站部署時間由 GitHub Actions 另行寫入。</li>');
-const zipName = 'basic-soldering-v1.3.0.zip';
+guide = terminology(stampCourse(guide)).replace(/(｜教材\s*)\d+\.\d+\.\d+/g, (_, label) => label + release.courseVersion).replace(/教材版本：\d+\.\d+\.\d+/g, '教材版本：' + release.courseVersion);
+guide = guide.replace(/<li>(?:沿用教學HTML引擎|教學HTML引擎 )[^<]*<\/li>/, '<li>教學HTML引擎 ' + engine.version + '；引擎發行與教材建置：' + release.builtAt + '。網站部署時間由 GitHub Actions 另行寫入。</li>');
+const zipName = 'basic-soldering-v' + release.courseVersion + '.zip';
 const webIntro = '<section><h2>線上使用與離線下載</h2><p>線上可直接翻頁、縮放及閱讀。<a href="./downloads/' + zipName + '" download>下載 V1.3.0 動畫版離線教材 ZIP</a>，完整解壓後開啟 index.html。P11 動畫、原圖與書籍來源說明均已包含；下載不包含目前瀏覽器中的個人修改。</p><p>P11 可切換正常／較慢流動，播放、暫停、重播、慢速及拖曳進度。2～3 秒為示範觀察時間，以接合區充分潤濕為退鐵依據，持續不流動時應停止並檢查。</p><p>編輯內容只保存在目前瀏覽器，不會更新公開網站。匯出修改版本前，請先按「補齊素材」選取解壓後的全部圖片，再匯出完整教材 ZIP；動畫會一起保留。</p><p>網站部署時間由 GitHub Actions 固定寫入；教材建置與引擎發行時間另行保留。<a href="./downloads/basic-soldering-v1.2.1.zip" download>下載先前 V1.2.1 原版（無動畫）</a>。</p></section>';
 assert.ok(/<section><h2>線上使用與離線下載<\/h2>[\s\S]*?<\/section>/.test(guide));
-guide = guide.replace(/<section><h2>線上使用與離線下載<\/h2>[\s\S]*?<\/section>/, webIntro);
-html = html.replace('./downloads/basic-soldering-v1.2.1.zip" download>下載原版離線教材（ZIP，12.4 MB）', './downloads/' + zipName + '" download>下載動畫版離線教材（ZIP）');
+guide = guide.replace(/<section><h2>線上使用與離線下載<\/h2>[\s\S]*?<\/section>/, terminology(webIntro.replace('V1.3.0', 'V' + release.courseVersion)));
+html = html.replace(/\.\/downloads\/basic-soldering-v[\d.]+\.zip" download>下載(?:原版|動畫版)離線教材[^<]*/, './downloads/' + zipName + '" download>下載動畫版離線教材（ZIP）');
 let instructions = await read('使用說明.txt');
-instructions = stampCourse(instructions).replace('基礎焊接實習講義 1.2.1', '基礎焊接實習講義 1.3.0');
+instructions = terminology(stampCourse(instructions)).replace(/基礎焊接實習講義 \d+\.\d+\.\d+/, '基礎焊接實習講義 ' + release.courseVersion);
 instructions = instructions.replace(/程式部署時間：[^\r\n]+/, '程式部署時間：' + engine.deployedAt);
-if (!instructions.includes('P11 動畫')) instructions += '\nP11 動畫：可切換正常／流動較慢，播放、暫停、重播、慢速及查看原圖。錫線先退出，充分潤濕後才退鐵；2～3 秒為示範觀察時間，持續不流動時應停止並檢查。\n';
+if (!instructions.includes('P11 動畫')) instructions += terminology('\nP11 動畫：可切換正常／流動較慢，播放、暫停、重播、慢速及查看原圖。錫線先退出，充分潤濕後才退鐵；2～3 秒為示範觀察時間，持續不流動時應停止並檢查。\n');
 await fs.writeFile(path.join(site, 'index.html'), html, 'utf8');
 await fs.writeFile(path.join(site, '教材專案.json'), json(book), 'utf8');
 await fs.writeFile(path.join(site, '來源與查核.json'), json(manifest), 'utf8');
@@ -146,7 +148,7 @@ for (const name of (await fs.readdir(site)).sort()) {
   if (!(await fs.stat(file)).isFile()) continue;
   let data = await fs.readFile(file);
   if (name === 'index.html') data = Buffer.from(offline(html.replace(/<nav class="release-links"[\s\S]*?<\/nav>/, '')), 'utf8');
-  if (name === '使用說明.html') data = Buffer.from(offline(guide.replace(webIntro, offlineIntro)), 'utf8');
+  if (name === '使用說明.html') data = Buffer.from(offline(guide.replace(/<section><h2>線上使用與離線下載<\/h2>[\s\S]*?<\/section>/, terminology(offlineIntro))), 'utf8');
   entries.push({ name, data });
 }
 assert.equal(entries.length, 52);

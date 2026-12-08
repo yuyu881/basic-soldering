@@ -5,7 +5,7 @@ const SolderingLesson = (() => {
   const progress = (time, start, end) => clamp((time - start) / (end - start));
   const smooth = value => value * value * (3 - 2 * value);
   const phaseKeys = ["heat", "feed", "wire-out", "observe", "iron-out", "cool"];
-  const phaseNames = ["加熱", "送錫", "退錫線", "看流動", "退烙鐵", "等凝固"];
+  const phaseNames = ["加熱", "送錫", "退焊錫", "看流動", "退烙鐵", "等凝固"];
 
   function sample(seconds, mode = "normal") {
     const wetAt = mode === "slow" ? 8.8 : 7.1;
@@ -32,11 +32,11 @@ const SolderingLesson = (() => {
 
   const markup = [
     '<section class="p11-lesson" aria-label="P11 焊錫流動動畫">',
-    '<div class="p11-heading"><div><span class="p11-eyebrow">P11 · 放大觀察焊點</span><h2>先退錫線，再看流動。</h2></div><button type="button" data-command="original" aria-pressed="false">查看原圖</button></div>',
+    '<div class="p11-heading"><div><span class="p11-eyebrow">P11 · 放大觀察焊點</span><h2>先退焊錫，再看流動。</h2></div><button type="button" data-command="original" aria-pressed="false">查看原圖</button></div>',
     '<div class="p11-animation">',
     '<div class="p11-scenarios" role="group" aria-label="選擇焊錫流動情境"><span class="p11-scenario-label">示範情境</span><button type="button" data-scenario="normal" aria-pressed="true">正常流動</button><button type="button" data-scenario="slow" aria-pressed="false">流動較慢</button></div>',
     '<div class="p11-scene">',
-    '<svg class="p11-diagram" viewBox="0 0 820 460" role="img" aria-label="烙鐵接觸焊盤與接腳，錫線先退出，熔錫充分鋪展後烙鐵才離開；剖面流程示意">',
+    '<svg class="p11-diagram" viewBox="0 0 820 460" role="img" aria-label="烙鐵接觸焊盤與接腳，焊錫先退出，熔錫充分鋪展後烙鐵才離開；剖面流程示意">',
     '<defs>',
     '<linearGradient id="p11Pin" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#748278"/><stop offset=".42" stop-color="#f4f6f1"/><stop offset=".65" stop-color="#bac5b9"/><stop offset="1" stop-color="#738579"/></linearGradient>',
     '<linearGradient id="p11Solder" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8faf8"/><stop offset=".4" stop-color="#cdd7d1"/><stop offset="1" stop-color="#84998d"/></linearGradient>',
@@ -61,13 +61,13 @@ const SolderingLesson = (() => {
     '<path d="M0 0L9 -1" stroke="#53695a" stroke-width="3" stroke-linecap="round"/>',
     '</g>',
     '<g fill="none" stroke="#9eac98" stroke-width="1.5"><path d="M147 94L202 139"/><path d="M352 118L415 175"/><path d="M190 431H291L307 393"/></g>',
-    '<text x="71" y="86">焊錫絲</text><text x="302" y="105">接腳</text><text x="80" y="438">電路板</text>',
+    '<text x="71" y="86">焊錫</text><text x="302" y="105">接腳</text><text x="80" y="438">電路板</text>',
     '<text x="547" y="48">烙鐵頭</text><path d="M606 58L594 159" fill="none" stroke="#9eac98" stroke-width="1.5"/>',
     '<text data-part="contact-label" x="315" y="315" class="p11-contact-label">兩側一起受熱</text>',
     '</svg>',
     '<div class="p11-topview"><span>焊盤俯視</span><svg viewBox="0 0 120 116" role="img" aria-label="銀色區域為焊錫鋪展範圍，銅色區域尚未潤濕"><circle cx="60" cy="58" r="43" fill="none" stroke="#bb8a55" stroke-width="22"/><circle data-part="wet-ring" cx="60" cy="58" r="43" fill="none" stroke="#c4d1c6" stroke-width="22" transform="rotate(-90 60 58)" stroke-dasharray="0 271"/><circle data-part="wet-front" cx="60" cy="15" r="3" fill="#fff"/><circle cx="60" cy="58" r="17" fill="#b6c4b7" stroke="#7f9584" stroke-width="2"/></svg><span class="p11-wet-note">潤濕範圍示意</span></div>',
     '</div>',
-    '<div class="p11-status"><span class="p11-stage-number">01</span><div><p class="p11-phase-title" role="status">先讓接合的兩側受熱</p><p class="p11-phase-detail"></p></div><output class="p11-timer" aria-label="錫線退出後的示範時間"><small>退錫線後</small><span>—</span></output></div>',
+    '<div class="p11-status"><span class="p11-stage-number">01</span><div><p class="p11-phase-title" role="status">先讓接合的兩側受熱</p><p class="p11-phase-detail"></p></div><output class="p11-timer" aria-label="焊錫退出後的示範時間"><small>退焊錫後</small><span>—</span></output></div>',
     '<ol class="p11-steps" aria-label="焊接動畫步驟">' + phaseNames.map((name, i) => '<li data-step="' + i + '">' + name + '</li>').join("") + '</ol>',
     '<div class="p11-controls"><button type="button" data-command="play">▶ 播放</button><button type="button" data-command="replay">重播</button><label class="p11-speed-label">速度<select aria-label="動畫播放速度"><option value="1">1×</option><option value="0.5">0.5×</option></select></label><span class="p11-timecode">0.0 / 9.8 秒</span></div>',
     '<input type="range" min="0" max="9.85" step="0.01" value="0" aria-label="焊接動畫進度">',
@@ -119,14 +119,14 @@ const SolderingLesson = (() => {
       });
       part("contact-label").setAttribute("opacity", state.phase === 0 && state.ironContact ? "1" : "0");
       const titles = [
-        "先讓接合的兩側受熱", "錫線送到已加熱的接合處", "先移開錫線，烙鐵保持接觸",
-        state.extended ? "還沒充分潤濕，烙鐵先留住" : "錫線已退出，觀察焊錫流動",
-        "充分潤濕後，才移開烙鐵", state.finished ? "示範完成：先退錫，再退鐵" : "工件保持不動，等待焊錫凝固"
+        "先讓接合的兩側受熱", "焊錫送到已加熱的接合處", "先移開焊錫，烙鐵保持接觸",
+        state.extended ? "還沒充分潤濕，烙鐵先留住" : "焊錫已退出，觀察焊錫流動",
+        "充分潤濕後，才移開烙鐵", state.finished ? "示範完成：先退焊錫，再退烙鐵" : "工件保持不動，等待焊錫凝固"
       ];
       const details = [
         "烙鐵頭同時接觸焊盤與接腳，先把接合處加熱。",
         "適量送錫。看焊錫沿接合處鋪展，不是只抹在烙鐵頭上。",
-        "停止送錫，讓錫線退出；熔錫留在焊點，繼續流動。",
+        "停止送錫，讓焊錫退出；熔錫留在焊點，繼續流動。",
         state.extended ? "錫量已足但仍有銅面未潤濕，短暫延長接觸；持續無改善時應停止並排查。" : "觀察約 2～3 秒：看銀色焊錫是否沿焊盤與接腳充分鋪展。",
         "確認接合區已充分潤濕，再移開烙鐵；不是秒數到了就退出。",
         "等待凝固再檢查；充分潤濕不是把焊錫堆成大球。"

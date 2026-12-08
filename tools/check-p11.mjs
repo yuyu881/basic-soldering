@@ -45,7 +45,11 @@ const baseline = spawnSync('git', ['show', '91e7d80113a7350f8d5b7f4dee5098123a00
 assert.equal(baseline.status, 0);
 const original = JSON.parse(baseline.stdout);
 assert.equal(book.pages.length, original.pages.length);
-for (let i = 0; i < book.pages.length; i++) if (i !== 10) assert.deepEqual(book.pages[i], original.pages[i], 'Unrelated page changed: ' + (i + 1));
+for (let i = 0; i < book.pages.length; i++) if (i !== 10) {
+  const expected = structuredClone(original.pages[i]);
+  expected.notesHtml = expected.notesHtml.replaceAll('錫線', '焊錫');
+  assert.deepEqual(book.pages[i], expected, 'Unrelated page changed: ' + (i + 1));
+}
 const embedded = JSON.parse(html.match(/<script id="bookData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 assert.deepEqual(embedded.book, book);
 for (const script of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) if (!script[1].includes('application/json')) new vm.Script(script[2]);
@@ -55,6 +59,6 @@ for (const asset of manifest.assets) {
   assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'), asset.sha256, asset.name);
 }
 const release = JSON.parse(await fs.readFile(path.join(root, 'src', 'p11-release.json'), 'utf8'));
-const archive = await fs.readFile(path.join(site, 'downloads', 'basic-soldering-v1.3.0.zip'));
+const archive = await fs.readFile(path.join(site, 'downloads', 'basic-soldering-v' + release.courseVersion + '.zip'));
 assert.equal(crypto.createHash('sha256').update(archive).digest('hex'), release.offlineZipSha256);
 console.log(JSON.stringify({ passed: true, courseVersion: manifest.courseVersion, pages: book.pages.length, unchangedOtherPages: 58, mediaAssets: manifest.assets.length, timingCases: ['normal', 'slow'], importAndCopyPreserved: true, invalidTypeRejected: true, offlineZipSha256: release.offlineZipSha256 }, null, 2));
