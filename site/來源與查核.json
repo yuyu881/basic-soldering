@@ -1,0 +1,1730 @@
+{
+  "courseVersion": "1.2.1",
+  "courseBuiltAt": "2026-12-08 17:34 Asia/Taipei",
+  "builtUtc": "2026-12-08T09:34:56.659Z",
+  "clockSource": "Node.js build process UTC clock; fixed for course 1.2.1",
+  "engine": {
+    "version": "1.2.0-soldering",
+    "deployedAt": "2026-12-08 17:19 Asia/Taipei",
+    "source": "Node.js build process UTC clock; compact navigation release",
+    "sourceUtc": "2026-12-08T09:19:04.255Z"
+  },
+  "sourceSha256": "ebd906c5ad679873a75fdcf070652e76d07d0a79c2a2f8196ac430960e6753b0",
+  "engineBase": {
+    "deployedAt": "2026-11-03 14:49 Asia/Taipei",
+    "source": "Codex build-service UTC clock",
+    "sourceUtc": "2026-11-03 06:49:21 UTC",
+    "version": "1.0.0"
+  },
+  "enginePatch": {
+    "reason": "Move bottom navigation into top three control groups; directory toggle above left table of contents; maximize central lesson area",
+    "baselineSha256": "ed7e27bd5510f5ffed63b2fd7bdff5fcc7a36b080769ab2736c3c8050c0428c8"
+  },
+  "previousCourseVersion": "1.2.0",
+  "previousEngine": {
+    "version": "1.1.0-soldering",
+    "deployedAt": "2026-12-08 16:24 Asia/Taipei",
+    "source": "Node.js build process UTC clock; offline focus-overlay release",
+    "sourceUtc": "2026-12-08T08:24:45.934Z"
+  },
+  "previousCourseBuiltAt": "2026-12-08 17:19 Asia/Taipei",
+  "coursePatch": {
+    "referencePage": 33,
+    "changedPages": [
+      19,
+      28,
+      29,
+      30,
+      31,
+      34,
+      35
+    ],
+    "reason": "Keep graphic regions clear of caption boxes; include complete red-circled error points on page 30",
+    "engineUnchanged": true
+  },
+  "sourceFile": "CH02PPT.ppt",
+  "sourceRange": [
+    3,
+    50
+  ],
+  "sourceSlideCount": 146,
+  "excludedSourcePages": [
+    46
+  ],
+  "lessons": 6,
+  "corePageCount": 41,
+  "extensionPageCount": 14,
+  "templateSha256": "824a691b486942ca1c7cc4b6e0bc1b6799cf50fe68cc625afba21038517a55cd",
+  "assets": [
+    {
+      "key": "o50",
+      "name": "ch02-p50-img50.png",
+      "mime": "image/png",
+      "width": 1442,
+      "height": 950,
+      "sourcePage": 50,
+      "sourceImage": 50,
+      "kind": "original",
+      "sha256": "5db4d8e4813a83d852d90565c64ebe19c3453d42af6c02c52265b13001820cf9",
+      "size": 732512
+    },
+    {
+      "key": "o44",
+      "name": "ch02-p47-img44.png",
+      "mime": "image/png",
+      "width": 1448,
+      "height": 996,
+      "sourcePage": 47,
+      "sourceImage": 44,
+      "kind": "original",
+      "sha256": "b5952267b3ea558ea6257686562e702fabd0c8838b9652c458b02969c596886c",
+      "size": 639499
+    },
+    {
+      "key": "o15",
+      "name": "ch02-p11-img15.jpg",
+      "mime": "image/jpeg",
+      "width": 472,
+      "height": 559,
+      "sourcePage": 11,
+      "sourceImage": 15,
+      "kind": "original",
+      "sha256": "996c244163cdd3feb5dc2025664e0acae9c013a546f7c12b2bfa6f70e6d0157d",
+      "size": 22561
+    },
+    {
+      "key": "o10",
+      "name": "ch02-p05-img10.jpg",
+      "mime": "image/jpeg",
+      "width": 679,
+      "height": 1080,
+      "sourcePage": 5,
+      "sourceImage": 10,
+      "kind": "original",
+      "sha256": "107b11b320da2dfe0a7e76676ff55624cebf39ba6de89a7839bfdc7ec6ba9fd6",
+      "size": 66075
+    },
+    {
+      "key": "o11",
+      "name": "ch02-p06-img11.png",
+      "mime": "image/png",
+      "width": 667,
+      "height": 904,
+      "sourcePage": 6,
+      "sourceImage": 11,
+      "kind": "original",
+      "sha256": "04ffda450213a0333bbdc125cd2325d39d4a8784a270405578a1d30ed2b2d6a5",
+      "size": 348559
+    },
+    {
+      "key": "o13",
+      "name": "ch02-p07-img13.jpg",
+      "mime": "image/jpeg",
+      "width": 709,
+      "height": 1158,
+      "sourcePage": 7,
+      "sourceImage": 13,
+      "kind": "original",
+      "sha256": "8dea4e07f5530f1975568c8623875602a001b8319a6f1e5ea9005ce72dbc69a5",
+      "size": 81919
+    },
+    {
+      "key": "o14",
+      "name": "ch02-p09-img14.jpg",
+      "mime": "image/jpeg",
+      "width": 467,
+      "height": 472,
+      "sourcePage": 9,
+      "sourceImage": 14,
+      "kind": "original",
+      "sha256": "14b689791a9eb294ce4a217fcb944c85aa6c3ffc0602b653295a6ffa92945b4d",
+      "size": 11749
+    },
+    {
+      "key": "o17",
+      "name": "ch02-p14-img17.jpg",
+      "mime": "image/jpeg",
+      "width": 1535,
+      "height": 551,
+      "sourcePage": 14,
+      "sourceImage": 17,
+      "kind": "original",
+      "sha256": "8f947071f3fc4730c8a763f05b86405382f64aa6a5f537b5146990be84c3c490",
+      "size": 68660
+    },
+    {
+      "key": "o18",
+      "name": "ch02-p16-img18.png",
+      "mime": "image/png",
+      "width": 1650,
+      "height": 525,
+      "sourcePage": 16,
+      "sourceImage": 18,
+      "kind": "original",
+      "sha256": "b30e75de9328a7fefcf6284187cfaca14fe5ca4f4e85a3bd3a07b9398202fe95",
+      "size": 1075665
+    },
+    {
+      "key": "o19",
+      "name": "ch02-p17-img19.jpg",
+      "mime": "image/jpeg",
+      "width": 414,
+      "height": 503,
+      "sourcePage": 17,
+      "sourceImage": 19,
+      "kind": "original",
+      "sha256": "9f452a939b01e0f2abd701aed0968deb3100ebff602344ab284b7f492ba35c5e",
+      "size": 18801
+    },
+    {
+      "key": "o28",
+      "name": "ch02-p29-img28.jpg",
+      "mime": "image/jpeg",
+      "width": 1511,
+      "height": 585,
+      "sourcePage": 29,
+      "sourceImage": 28,
+      "kind": "original",
+      "sha256": "58e38cd6b2477e3c5fc618438aa67f6aae246e5e656414d3b88d364b4c38a7da",
+      "size": 72841
+    },
+    {
+      "key": "c:heat",
+      "name": "focus-p29-heat.png",
+      "mime": "image/png",
+      "width": 310,
+      "height": 530,
+      "sourcePage": 29,
+      "sourceImage": 28,
+      "kind": "crop",
+      "crop": [
+        300,
+        0,
+        310,
+        530
+      ],
+      "originalSha256": "58e38cd6b2477e3c5fc618438aa67f6aae246e5e656414d3b88d364b4c38a7da",
+      "sha256": "0fd6f040b3f2ae249f0f9e0f246478f34437343463022005d5bbc78a16fb7baa",
+      "size": 82996
+    },
+    {
+      "key": "c:feed",
+      "name": "focus-p29-feed.png",
+      "mime": "image/png",
+      "width": 310,
+      "height": 530,
+      "sourcePage": 29,
+      "sourceImage": 28,
+      "kind": "crop",
+      "crop": [
+        600,
+        0,
+        310,
+        530
+      ],
+      "originalSha256": "58e38cd6b2477e3c5fc618438aa67f6aae246e5e656414d3b88d364b4c38a7da",
+      "sha256": "99e08084c70187abb57f1be42e7d79da23d6f374a9976ffe855e956c5375c92e",
+      "size": 92217
+    },
+    {
+      "key": "c:withdraw",
+      "name": "focus-p29-withdraw.png",
+      "mime": "image/png",
+      "width": 610,
+      "height": 530,
+      "sourcePage": 29,
+      "sourceImage": 28,
+      "kind": "crop",
+      "crop": [
+        900,
+        0,
+        610,
+        530
+      ],
+      "originalSha256": "58e38cd6b2477e3c5fc618438aa67f6aae246e5e656414d3b88d364b4c38a7da",
+      "sha256": "f9575043486a68bfe8eda58d4aab48ef0c2aad7759cd4da11498b73b62955437",
+      "size": 156915
+    },
+    {
+      "key": "c:good-amount",
+      "name": "focus-p30-good-amount.png",
+      "mime": "image/png",
+      "width": 500,
+      "height": 425,
+      "sourcePage": 30,
+      "sourceImage": 29,
+      "kind": "crop",
+      "crop": [
+        0,
+        0,
+        500,
+        425
+      ],
+      "originalSha256": "95c9370217eff8c4a222b33cb476a9428d3d27c309362672c66661838bc6165c",
+      "sha256": "53a739cfa15b3851ba3c0fe43e1cdc0e970b23d11f8adfe4fee2be9b4c7666b4",
+      "size": 189690
+    },
+    {
+      "key": "o30",
+      "name": "ch02-p32-img30.jpg",
+      "mime": "image/jpeg",
+      "width": 1543,
+      "height": 491,
+      "sourcePage": 32,
+      "sourceImage": 30,
+      "kind": "original",
+      "sha256": "1001482957613f9abff799805b7df05cf63a86d4bc5b1fac1c808ddba34a664d",
+      "size": 61810
+    },
+    {
+      "key": "o31",
+      "name": "ch02-p34-img31.jpg",
+      "mime": "image/jpeg",
+      "width": 1417,
+      "height": 484,
+      "sourcePage": 34,
+      "sourceImage": 31,
+      "kind": "original",
+      "sha256": "fba71aeebe91074a4c1f11880951d2830abd8adebcdf9da6c1b1f88e12f73c35",
+      "size": 67035
+    },
+    {
+      "key": "o46",
+      "name": "ch02-p48-img46.png",
+      "mime": "image/png",
+      "width": 877,
+      "height": 1220,
+      "sourcePage": 48,
+      "sourceImage": 46,
+      "kind": "original",
+      "sha256": "5f9c16716aab882d61b1b3029d46b48774036abb96c8dc658731e7d989168363",
+      "size": 461725
+    },
+    {
+      "key": "c:strip-wire",
+      "name": "focus-p36-strip-wire.png",
+      "mime": "image/png",
+      "width": 490,
+      "height": 505,
+      "sourcePage": 36,
+      "sourceImage": 32,
+      "kind": "crop",
+      "crop": [
+        0,
+        0,
+        490,
+        505
+      ],
+      "originalSha256": "bc3133af4915efedaf057d5c1353236f865a3c9c73b5c6b18454d9eb49c425af",
+      "sha256": "59e9e2e5a2bf065bb167453b535893020a1cff6c1541d15e75a5072eb3372c37",
+      "size": 152186
+    },
+    {
+      "key": "c:bend-wire",
+      "name": "focus-p36-bend-wire.png",
+      "mime": "image/png",
+      "width": 980,
+      "height": 505,
+      "sourcePage": 36,
+      "sourceImage": 32,
+      "kind": "crop",
+      "crop": [
+        490,
+        0,
+        980,
+        505
+      ],
+      "originalSha256": "bc3133af4915efedaf057d5c1353236f865a3c9c73b5c6b18454d9eb49c425af",
+      "sha256": "2d11955dfe9e9cd1ece9c8ec76d409aad269b9795531c197df338e2527578358",
+      "size": 307284
+    },
+    {
+      "key": "c:front-jumpers",
+      "name": "focus-p48-front-jumpers.png",
+      "mime": "image/png",
+      "width": 850,
+      "height": 515,
+      "sourcePage": 48,
+      "sourceImage": 46,
+      "kind": "crop",
+      "crop": [
+        15,
+        85,
+        850,
+        515
+      ],
+      "originalSha256": "5f9c16716aab882d61b1b3029d46b48774036abb96c8dc658731e7d989168363",
+      "sha256": "44b4d6a2a92ae8f78afdab9038c8e9d380ac6f4c03f631a4922c879920b4f4f8",
+      "size": 62658
+    },
+    {
+      "key": "c:rear-jumpers",
+      "name": "focus-p48-rear-jumpers.png",
+      "mime": "image/png",
+      "width": 850,
+      "height": 515,
+      "sourcePage": 48,
+      "sourceImage": 46,
+      "kind": "crop",
+      "crop": [
+        15,
+        630,
+        850,
+        515
+      ],
+      "originalSha256": "5f9c16716aab882d61b1b3029d46b48774036abb96c8dc658731e7d989168363",
+      "sha256": "37f63aef68a00b1e909d55d751d1c86fde1f9d04bfb93caf1e7108cc20cbc4d5",
+      "size": 334713
+    },
+    {
+      "key": "o33",
+      "name": "ch02-p38-img33.jpg",
+      "mime": "image/jpeg",
+      "width": 1606,
+      "height": 1072,
+      "sourcePage": 38,
+      "sourceImage": 33,
+      "kind": "original",
+      "sha256": "3f016d154b6db38f1de8aa7600cfe76407044ca010ae5ef0eed77595977761b7",
+      "size": 136885
+    },
+    {
+      "key": "o48",
+      "name": "ch02-p49-img48.png",
+      "mime": "image/png",
+      "width": 1460,
+      "height": 963,
+      "sourcePage": 49,
+      "sourceImage": 48,
+      "kind": "original",
+      "sha256": "a4b844ecb73686a1c08e9f3c01537d06f7df22bc7d14001eac8b150e0a9b20db",
+      "size": 715977
+    },
+    {
+      "key": "o34",
+      "name": "ch02-p39-img34.jpg",
+      "mime": "image/jpeg",
+      "width": 1480,
+      "height": 555,
+      "sourcePage": 39,
+      "sourceImage": 34,
+      "kind": "original",
+      "sha256": "9d7ea54d5bdca753b2e2cf579f63167521ad4647478ff0b7a11cacedcd87eb69",
+      "size": 91808
+    },
+    {
+      "key": "o35",
+      "name": "ch02-p40-img35.jpg",
+      "mime": "image/jpeg",
+      "width": 1533,
+      "height": 1062,
+      "sourcePage": 40,
+      "sourceImage": 35,
+      "kind": "original",
+      "sha256": "8e4cba0428a26f49ac9a4f815b37250be9e8ac8b7373f830e101c8dd8cf1a115",
+      "size": 150970
+    },
+    {
+      "key": "o36",
+      "name": "ch02-p41-img36.jpg",
+      "mime": "image/jpeg",
+      "width": 1179,
+      "height": 645,
+      "sourcePage": 41,
+      "sourceImage": 36,
+      "kind": "original",
+      "sha256": "347cd42ed427b16d700181a4481d1c9208843186f2afd886e545d7222deb260b",
+      "size": 57978
+    },
+    {
+      "key": "o37",
+      "name": "ch02-p42-img37.jpg",
+      "mime": "image/jpeg",
+      "width": 1589,
+      "height": 551,
+      "sourcePage": 42,
+      "sourceImage": 37,
+      "kind": "original",
+      "sha256": "1c01ddd798edb888b9e7814f49b82432017eaf1200987e2968e2fe1c1cf42f4b",
+      "size": 82633
+    },
+    {
+      "key": "c:t-trim",
+      "name": "focus-p42-t-trim.png",
+      "mime": "image/png",
+      "width": 540,
+      "height": 505,
+      "sourcePage": 42,
+      "sourceImage": 37,
+      "kind": "crop",
+      "crop": [
+        520,
+        0,
+        540,
+        505
+      ],
+      "originalSha256": "1c01ddd798edb888b9e7814f49b82432017eaf1200987e2968e2fe1c1cf42f4b",
+      "sha256": "bfe4523ae198a61a6796a33512f5507c7b347171c3f1ff909d08f98d83a38ce4",
+      "size": 301404
+    },
+    {
+      "key": "c:t-finish",
+      "name": "focus-p42-t-finish.png",
+      "mime": "image/png",
+      "width": 529,
+      "height": 505,
+      "sourcePage": 42,
+      "sourceImage": 37,
+      "kind": "crop",
+      "crop": [
+        1060,
+        0,
+        529,
+        505
+      ],
+      "originalSha256": "1c01ddd798edb888b9e7814f49b82432017eaf1200987e2968e2fe1c1cf42f4b",
+      "sha256": "3cd4a4d70e774dc3cddab7fb5f9927a3637d14d2b3516049d2d93a2da7dafb22",
+      "size": 313227
+    },
+    {
+      "key": "o38",
+      "name": "ch02-p43-img38.jpg",
+      "mime": "image/jpeg",
+      "width": 1405,
+      "height": 567,
+      "sourcePage": 43,
+      "sourceImage": 38,
+      "kind": "original",
+      "sha256": "ebd35f5df9b93737163d8a449b75f78d4c58a969ae95329acbf47e3c4d12a5cd",
+      "size": 68253
+    },
+    {
+      "key": "c:cross-trim",
+      "name": "focus-p43-cross-trim.png",
+      "mime": "image/png",
+      "width": 470,
+      "height": 515,
+      "sourcePage": 43,
+      "sourceImage": 38,
+      "kind": "crop",
+      "crop": [
+        465,
+        0,
+        470,
+        515
+      ],
+      "originalSha256": "ebd35f5df9b93737163d8a449b75f78d4c58a969ae95329acbf47e3c4d12a5cd",
+      "sha256": "782235997db7d472e79fc5fe4136f3edd65c015fc9c2f54d111e2c1828c7ec3e",
+      "size": 281498
+    },
+    {
+      "key": "o22",
+      "name": "ch02-p21-img22.jpg",
+      "mime": "image/jpeg",
+      "width": 1470,
+      "height": 489,
+      "sourcePage": 21,
+      "sourceImage": 22,
+      "kind": "original",
+      "sha256": "57e3794b951474f16b10869664ee1811b610ef50135680a7f3c00e73b38a54ad",
+      "size": 66023
+    },
+    {
+      "key": "o27",
+      "name": "ch02-p26-img27.jpg",
+      "mime": "image/jpeg",
+      "width": 1228,
+      "height": 608,
+      "sourcePage": 26,
+      "sourceImage": 27,
+      "kind": "original",
+      "sha256": "d5d81196496cdadffc2e21220d5363de0753afc39dff6fd6f515d6f89494776d",
+      "size": 85250
+    },
+    {
+      "key": "o25",
+      "name": "ch02-p23-img25.jpg",
+      "mime": "image/jpeg",
+      "width": 1655,
+      "height": 551,
+      "sourcePage": 23,
+      "sourceImage": 25,
+      "kind": "original",
+      "sha256": "7c82756f5c51ef0bfca20169996171bc8fa4b79ee315acb168e3438cdebfed2d",
+      "size": 106560
+    },
+    {
+      "key": "o39",
+      "name": "ch02-p44-img39.jpg",
+      "mime": "image/jpeg",
+      "width": 1246,
+      "height": 999,
+      "sourcePage": 44,
+      "sourceImage": 39,
+      "kind": "original",
+      "sha256": "330dc30483d157d1e92fd8101548862a462f3bb1f4d530e638ee9dc4b322d643",
+      "size": 134825
+    },
+    {
+      "key": "c:smd-two-1",
+      "name": "focus-p44-smd-two-1.png",
+      "mime": "image/png",
+      "width": 415,
+      "height": 475,
+      "sourcePage": 44,
+      "sourceImage": 39,
+      "kind": "crop",
+      "crop": [
+        0,
+        0,
+        415,
+        475
+      ],
+      "originalSha256": "330dc30483d157d1e92fd8101548862a462f3bb1f4d530e638ee9dc4b322d643",
+      "sha256": "f78c851e92acea4c4e375ae7d30ccd54e72250981114e76f724bd8480d19538e",
+      "size": 205870
+    },
+    {
+      "key": "c:smd-two-2",
+      "name": "focus-p44-smd-two-2.png",
+      "mime": "image/png",
+      "width": 415,
+      "height": 475,
+      "sourcePage": 44,
+      "sourceImage": 39,
+      "kind": "crop",
+      "crop": [
+        415,
+        0,
+        415,
+        475
+      ],
+      "originalSha256": "330dc30483d157d1e92fd8101548862a462f3bb1f4d530e638ee9dc4b322d643",
+      "sha256": "ed18f24e02227d7cbb3cedbd779eb5e9e930fd2727e41771c03a8e581d136a9d",
+      "size": 234856
+    },
+    {
+      "key": "c:smd-two-3",
+      "name": "focus-p44-smd-two-3.png",
+      "mime": "image/png",
+      "width": 415,
+      "height": 475,
+      "sourcePage": 44,
+      "sourceImage": 39,
+      "kind": "crop",
+      "crop": [
+        830,
+        0,
+        415,
+        475
+      ],
+      "originalSha256": "330dc30483d157d1e92fd8101548862a462f3bb1f4d530e638ee9dc4b322d643",
+      "sha256": "0cc696d3986cb4f5c46a13b50aafdbc0cea50faf209ca974e4159f38ef33eab0",
+      "size": 220821
+    },
+    {
+      "key": "c:smd-two-4",
+      "name": "focus-p44-smd-two-4.png",
+      "mime": "image/png",
+      "width": 415,
+      "height": 475,
+      "sourcePage": 44,
+      "sourceImage": 39,
+      "kind": "crop",
+      "crop": [
+        0,
+        475,
+        415,
+        475
+      ],
+      "originalSha256": "330dc30483d157d1e92fd8101548862a462f3bb1f4d530e638ee9dc4b322d643",
+      "sha256": "6863cae651cbba3c2a505077806fe33afbc3294152d5a15e50974bf67bed8ddc",
+      "size": 207484
+    },
+    {
+      "key": "c:smd-two-5",
+      "name": "focus-p44-smd-two-5.png",
+      "mime": "image/png",
+      "width": 415,
+      "height": 475,
+      "sourcePage": 44,
+      "sourceImage": 39,
+      "kind": "crop",
+      "crop": [
+        415,
+        475,
+        415,
+        475
+      ],
+      "originalSha256": "330dc30483d157d1e92fd8101548862a462f3bb1f4d530e638ee9dc4b322d643",
+      "sha256": "900a68447243180aaaa8653bf46884040ff1bb90c5460d9df8db1b4e58f41458",
+      "size": 173961
+    },
+    {
+      "key": "c:smd-two-6",
+      "name": "focus-p44-smd-two-6.png",
+      "mime": "image/png",
+      "width": 415,
+      "height": 475,
+      "sourcePage": 44,
+      "sourceImage": 39,
+      "kind": "crop",
+      "crop": [
+        830,
+        475,
+        415,
+        475
+      ],
+      "originalSha256": "330dc30483d157d1e92fd8101548862a462f3bb1f4d530e638ee9dc4b322d643",
+      "sha256": "db23bfcb24009f00fe380bec2e7118ebaaa0c410e7aac6a6f36764aec7be3080",
+      "size": 243377
+    },
+    {
+      "key": "o40",
+      "name": "ch02-p45-img40.jpg",
+      "mime": "image/jpeg",
+      "width": 1449,
+      "height": 987,
+      "sourcePage": 45,
+      "sourceImage": 40,
+      "kind": "original",
+      "sha256": "664e5b4d0b1112ce97a9f922bb3850592c0c89433c77cada12042b8e24c41d06",
+      "size": 150079
+    },
+    {
+      "key": "c:smd-three-3",
+      "name": "focus-p45-smd-three-3.png",
+      "mime": "image/png",
+      "width": 483,
+      "height": 465,
+      "sourcePage": 45,
+      "sourceImage": 40,
+      "kind": "crop",
+      "crop": [
+        966,
+        0,
+        483,
+        465
+      ],
+      "originalSha256": "664e5b4d0b1112ce97a9f922bb3850592c0c89433c77cada12042b8e24c41d06",
+      "sha256": "2ff544d68099af727806c697909402b0f163ec4792c6a1032beef0d4a3f5b6cd",
+      "size": 273951
+    },
+    {
+      "key": "c:smd-three-6",
+      "name": "focus-p45-smd-three-6.png",
+      "mime": "image/png",
+      "width": 483,
+      "height": 465,
+      "sourcePage": 45,
+      "sourceImage": 40,
+      "kind": "crop",
+      "crop": [
+        966,
+        465,
+        483,
+        465
+      ],
+      "originalSha256": "664e5b4d0b1112ce97a9f922bb3850592c0c89433c77cada12042b8e24c41d06",
+      "sha256": "4548be97a6a59c27a9729a4c0883ecb591064e4ae0db420a6d2c97acd5f098c5",
+      "size": 261454
+    },
+    {
+      "key": "pFront",
+      "sourceFile": "電木洞洞板正面.jpg",
+      "name": "physical-front.jpg",
+      "mime": "image/jpeg",
+      "width": 4000,
+      "height": 3000,
+      "sourcePage": null,
+      "sourceImage": null,
+      "kind": "user-photo",
+      "sha256": "04813cc037118154361316965b02bfe3ec6c291f779ecb0932296457b997db45",
+      "size": 1174474
+    },
+    {
+      "key": "pRear",
+      "sourceFile": "電木洞洞板反面.jpg",
+      "name": "physical-rear.jpg",
+      "mime": "image/jpeg",
+      "width": 4000,
+      "height": 3000,
+      "sourcePage": null,
+      "sourceImage": null,
+      "kind": "user-photo",
+      "sha256": "9b4a9fcde85b69af7fc0967b3d060133a0c9f645e4c1dd99c5b5ef7aa162b100",
+      "size": 1263222
+    }
+  ],
+  "teachingMap": [
+    {
+      "id": "goal",
+      "title": "六節課：從試焊到完成基礎練習板",
+      "chapter": "課程導覽",
+      "lesson": null,
+      "sourcePages": "P47～50",
+      "assetKey": "o50"
+    },
+    {
+      "id": "six-lessons",
+      "title": "六節課的練習順序",
+      "chapter": "課程導覽",
+      "lesson": null,
+      "sourcePages": "P3～50",
+      "assetKey": "o44"
+    },
+    {
+      "id": "safe-bench",
+      "title": "第1節｜先整理安全工作區",
+      "chapter": "① 手工具使用介紹",
+      "lesson": 1,
+      "sourcePages": "P3、P10～14",
+      "assetKey": "o15"
+    },
+    {
+      "id": "long-nose",
+      "title": "尖嘴鉗：夾持、定位與折線",
+      "chapter": "① 手工具使用介紹",
+      "lesson": 1,
+      "sourcePages": "P4～5",
+      "assetKey": "o10"
+    },
+    {
+      "id": "side-cutter",
+      "title": "斜口鉗：剪線並控制廢料",
+      "chapter": "① 手工具使用介紹",
+      "lesson": 1,
+      "sourcePages": "P6",
+      "assetKey": "o11"
+    },
+    {
+      "id": "wire-stripper",
+      "title": "剝線鉗：去外皮、不傷線芯",
+      "chapter": "① 手工具使用介紹",
+      "lesson": 1,
+      "sourcePages": "P7",
+      "assetKey": "o13"
+    },
+    {
+      "id": "solder-wire",
+      "title": "認識焊錫與助焊劑",
+      "chapter": "① 手工具使用介紹",
+      "lesson": 1,
+      "sourcePages": "P8～9",
+      "assetKey": "o14"
+    },
+    {
+      "id": "iron-care",
+      "title": "烙鐵：清潔、上錫與放回架上",
+      "chapter": "① 手工具使用介紹",
+      "lesson": 1,
+      "sourcePages": "P10～14",
+      "assetKey": "o17"
+    },
+    {
+      "id": "board-sides",
+      "title": "認識萬用板的兩面與方向",
+      "chapter": "① 手工具使用介紹",
+      "lesson": 1,
+      "sourcePages": "P15～16、P47～50",
+      "assetKey": "o18"
+    },
+    {
+      "id": "wire-types",
+      "title": "分清裸銅線與絕緣單心線",
+      "chapter": "① 手工具使用介紹",
+      "lesson": 1,
+      "sourcePages": "P17～18",
+      "assetKey": "o19"
+    },
+    {
+      "id": "five-actions",
+      "title": "第1節示範｜一次焊接的五個動作",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 1,
+      "sourcePages": "P27～29",
+      "assetKey": "o28"
+    },
+    {
+      "id": "heat-both",
+      "title": "加熱：烙鐵接觸接合的兩側",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 1,
+      "sourcePages": "P29",
+      "assetKey": "c:heat"
+    },
+    {
+      "id": "feed-right",
+      "title": "送錫：少量、連續觀察",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 1,
+      "sourcePages": "P29",
+      "assetKey": "c:feed"
+    },
+    {
+      "id": "withdraw-cool",
+      "title": "離開與冷卻：順序要清楚",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 1,
+      "sourcePages": "P28～29",
+      "assetKey": "c:withdraw"
+    },
+    {
+      "id": "single-map",
+      "title": "第2節｜單孔焊接練習區",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 2,
+      "sourcePages": "P47",
+      "assetKey": "o44",
+      "focus": {
+        "width": 1448,
+        "height": 996,
+        "label": "本步：左側六直欄單孔焊接",
+        "mode": "work",
+        "regions": [
+          [
+            63,
+            67,
+            340,
+            787
+          ]
+        ]
+      }
+    },
+    {
+      "id": "solder-amount",
+      "title": "錫量判讀：過多、適中、過少",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 2,
+      "sourcePages": "P30",
+      "assetKey": "c:good-amount",
+      "focus": {
+        "width": 500,
+        "height": 425,
+        "label": "觀察：中間為錫量適中示例",
+        "mode": "inspect",
+        "regions": [
+          [
+            162,
+            80,
+            145,
+            245
+          ]
+        ]
+      }
+    },
+    {
+      "id": "poor-joints",
+      "title": "辨認未接合與過熱的線索",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 2,
+      "sourcePages": "P31～32",
+      "assetKey": "o30",
+      "focus": {
+        "width": 1543,
+        "height": 491,
+        "label": "觀察：紅箭頭處的接合異常",
+        "mode": "inspect",
+        "regions": [
+          [
+            25,
+            20,
+            455,
+            325
+          ],
+          [
+            555,
+            20,
+            450,
+            325
+          ],
+          [
+            1060,
+            20,
+            450,
+            325
+          ]
+        ]
+      }
+    },
+    {
+      "id": "single-repeat",
+      "title": "單孔練習：做一小區就檢查一次",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 2,
+      "sourcePages": "P47",
+      "assetKey": "o44",
+      "focus": {
+        "width": 1448,
+        "height": 996,
+        "label": "本步：左側單孔區分段練習",
+        "mode": "work",
+        "regions": [
+          [
+            63,
+            67,
+            340,
+            787
+          ]
+        ]
+      }
+    },
+    {
+      "id": "desolder-tool",
+      "title": "第3節｜吸錫器的操作",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 3,
+      "sourcePages": "P12、P33～34",
+      "assetKey": "o31",
+      "focus": {
+        "width": 1417,
+        "height": 484,
+        "label": "依序1→2→3：上膛、加熱、吸錫",
+        "mode": "work",
+        "regions": [
+          [
+            70,
+            10,
+            355,
+            265
+          ],
+          [
+            510,
+            10,
+            365,
+            265
+          ],
+          [
+            965,
+            10,
+            365,
+            265
+          ]
+        ]
+      }
+    },
+    {
+      "id": "seventh-column",
+      "title": "第七直列：上錫後再除錫",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 3,
+      "sourcePages": "P47",
+      "assetKey": "o44",
+      "focus": {
+        "width": 1448,
+        "height": 996,
+        "label": "本步：焊接面左半部第7直欄",
+        "mode": "work",
+        "regions": [
+          [
+            402,
+            67,
+            53,
+            787
+          ]
+        ]
+      }
+    },
+    {
+      "id": "jumper-map",
+      "title": "工作二｜跳線的兩面要一起核對",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 3,
+      "sourcePages": "P48",
+      "assetKey": "o46",
+      "focus": {
+        "width": 877,
+        "height": 1220,
+        "label": "本步：兩組跳線的正反面位置",
+        "mode": "work",
+        "regions": [
+          [
+            270,
+            100,
+            310,
+            480
+          ],
+          [
+            270,
+            645,
+            310,
+            485
+          ]
+        ]
+      }
+    },
+    {
+      "id": "jumper-strip",
+      "title": "跳線步驟1｜量長與剝皮",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 3,
+      "sourcePages": "P35～36、P48",
+      "assetKey": "c:strip-wire"
+    },
+    {
+      "id": "jumper-bend",
+      "title": "跳線步驟2｜折腳與試插",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 3,
+      "sourcePages": "P36、P48",
+      "assetKey": "c:bend-wire"
+    },
+    {
+      "id": "jumper-front",
+      "title": "跳線步驟3｜零件面定位",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 3,
+      "sourcePages": "P48",
+      "assetKey": "c:front-jumpers",
+      "focus": {
+        "width": 850,
+        "height": 515,
+        "label": "本步：零件面兩組跳線",
+        "mode": "work",
+        "regions": [
+          [
+            260,
+            16,
+            145,
+            485
+          ],
+          [
+            426,
+            16,
+            145,
+            485
+          ]
+        ]
+      }
+    },
+    {
+      "id": "jumper-rear",
+      "title": "跳線步驟4｜焊接、剪餘腳與檢查",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 3,
+      "sourcePages": "P19、P36、P48",
+      "assetKey": "c:rear-jumpers",
+      "focus": {
+        "width": 850,
+        "height": 515,
+        "label": "本步：跳線穿孔後的焊接位置",
+        "mode": "work",
+        "regions": [
+          [
+            260,
+            15,
+            145,
+            485
+          ],
+          [
+            426,
+            15,
+            145,
+            485
+          ]
+        ]
+      }
+    },
+    {
+      "id": "straighten-wire",
+      "title": "第4節｜先把裸銅線整直",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 4,
+      "sourcePages": "P37～38",
+      "assetKey": "o33"
+    },
+    {
+      "id": "straight-corner-map",
+      "title": "工作三｜先看直線與轉角配置",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 4,
+      "sourcePages": "P49",
+      "assetKey": "o48",
+      "focus": {
+        "width": 1460,
+        "height": 963,
+        "label": "本步：兩側長線與90°／135°轉角",
+        "mode": "work",
+        "regions": [
+          [
+            455,
+            45,
+            230,
+            790
+          ],
+          [
+            730,
+            45,
+            233,
+            790
+          ]
+        ]
+      }
+    },
+    {
+      "id": "straight-join",
+      "title": "直線焊接：固定、分段、檢查",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 4,
+      "sourcePages": "P39",
+      "assetKey": "o34",
+      "focus": {
+        "width": 1480,
+        "height": 555,
+        "label": "依序1→2→3：固定、整平、預先彎線",
+        "mode": "work",
+        "regions": [
+          [
+            60,
+            20,
+            375,
+            290
+          ],
+          [
+            520,
+            20,
+            390,
+            290
+          ],
+          [
+            1005,
+            20,
+            390,
+            290
+          ]
+        ]
+      }
+    },
+    {
+      "id": "corner-form",
+      "title": "轉角焊接：先量、先折、再焊",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 4,
+      "sourcePages": "P39～40",
+      "assetKey": "o35",
+      "focus": {
+        "width": 1533,
+        "height": 1062,
+        "label": "本步：先成形，再焊轉角與固定點",
+        "mode": "work",
+        "regions": [
+          [
+            100,
+            18,
+            395,
+            307
+          ],
+          [
+            580,
+            18,
+            395,
+            307
+          ],
+          [
+            1068,
+            18,
+            395,
+            307
+          ],
+          [
+            100,
+            555,
+            395,
+            290
+          ],
+          [
+            580,
+            555,
+            395,
+            290
+          ]
+        ]
+      }
+    },
+    {
+      "id": "wire-end-errors",
+      "title": "常見錯誤：焊後硬折與線端突出",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 4,
+      "sourcePages": "P41",
+      "assetKey": "o36",
+      "focus": {
+        "width": 1179,
+        "height": 645,
+        "label": "觀察：原圖紅圈中的轉角與線端",
+        "mode": "inspect",
+        "regions": [
+          [
+            145,
+            120,
+            210,
+            210
+          ],
+          [
+            640,
+            230,
+            210,
+            210
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t-overview",
+      "title": "第5節｜T 型接線的做法",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 5,
+      "sourcePages": "P42",
+      "assetKey": "o37",
+      "focus": {
+        "width": 1589,
+        "height": 551,
+        "label": "本步：T型交會處，依1→2→3操作",
+        "mode": "work",
+        "regions": [
+          [
+            95,
+            15,
+            400,
+            310
+          ],
+          [
+            590,
+            15,
+            415,
+            310
+          ],
+          [
+            1110,
+            15,
+            410,
+            310
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t-trim",
+      "title": "T 型步驟｜先修線端再接合",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 5,
+      "sourcePages": "P42",
+      "assetKey": "c:t-trim",
+      "focus": {
+        "width": 540,
+        "height": 505,
+        "label": "本步：T型支線線端修整",
+        "mode": "work",
+        "regions": [
+          [
+            5,
+            0,
+            525,
+            325
+          ]
+        ]
+      }
+    },
+    {
+      "id": "t-finish",
+      "title": "T 型完成｜看接合，不只看錫球",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 5,
+      "sourcePages": "P42",
+      "assetKey": "c:t-finish",
+      "focus": {
+        "width": 529,
+        "height": 505,
+        "label": "觀察：T型交會接合",
+        "mode": "inspect",
+        "regions": [
+          [
+            15,
+            0,
+            490,
+            325
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cross-overview",
+      "title": "十字型接線：先完成一個 T 型",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 5,
+      "sourcePages": "P43",
+      "assetKey": "o38",
+      "focus": {
+        "width": 1405,
+        "height": 567,
+        "label": "本步：由T型接成十字型",
+        "mode": "work",
+        "regions": [
+          [
+            55,
+            15,
+            360,
+            275
+          ],
+          [
+            495,
+            15,
+            375,
+            275
+          ],
+          [
+            960,
+            15,
+            375,
+            275
+          ]
+        ]
+      }
+    },
+    {
+      "id": "cross-step",
+      "title": "十字接合步驟｜另一側再接入",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 5,
+      "sourcePages": "P43",
+      "assetKey": "c:cross-trim",
+      "focus": {
+        "width": 470,
+        "height": 515,
+        "label": "本步：另一側支線接入同一交會點",
+        "mode": "work",
+        "regions": [
+          [
+            25,
+            15,
+            380,
+            280
+          ]
+        ]
+      }
+    },
+    {
+      "id": "final-layout",
+      "title": "工作四｜完成右側綜合接線",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 5,
+      "sourcePages": "P50",
+      "assetKey": "o50",
+      "focus": {
+        "width": 1442,
+        "height": 950,
+        "label": "本步：右側T型與十字型綜合接線",
+        "mode": "work",
+        "regions": [
+          [
+            937,
+            36,
+            460,
+            797
+          ]
+        ]
+      }
+    },
+    {
+      "id": "right-detail",
+      "title": "右側局部｜逐個交會點核對",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 5,
+      "sourcePages": "P50",
+      "assetKey": "o50",
+      "focus": {
+        "width": 1442,
+        "height": 950,
+        "label": "本步：右側接線，逐個交會點核對",
+        "mode": "work",
+        "regions": [
+          [
+            937,
+            36,
+            460,
+            797
+          ]
+        ]
+      }
+    },
+    {
+      "id": "inspection",
+      "title": "第6節｜整板檢查順序",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 6,
+      "sourcePages": "P19～26、P47～50",
+      "assetKey": "o50",
+      "focus": {
+        "width": 1442,
+        "height": 950,
+        "label": "觀察：整板外觀與兩面配置",
+        "mode": "inspect",
+        "regions": [
+          [
+            35,
+            25,
+            1370,
+            820
+          ]
+        ]
+      }
+    },
+    {
+      "id": "spacing",
+      "title": "走線與隔離：依原圖逐段確認",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 6,
+      "sourcePages": "P19～21、P49～50",
+      "assetKey": "o22",
+      "focus": {
+        "width": 1470,
+        "height": 489,
+        "label": "觀察：轉角、固定點與隔離",
+        "mode": "inspect",
+        "regions": [
+          [
+            5,
+            0,
+            460,
+            335
+          ],
+          [
+            495,
+            0,
+            460,
+            335
+          ],
+          [
+            985,
+            0,
+            460,
+            335
+          ]
+        ]
+      }
+    },
+    {
+      "id": "continuity",
+      "title": "斷電檢查：該通的通，該隔離的隔離",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 6,
+      "sourcePages": "P47～50；P44～45的接合檢查觀念",
+      "assetKey": "o50",
+      "focus": {
+        "width": 1442,
+        "height": 950,
+        "label": "檢查：配線區的導通與隔離",
+        "mode": "inspect",
+        "regions": [
+          [
+            445,
+            36,
+            952,
+            797
+          ]
+        ]
+      }
+    },
+    {
+      "id": "rework",
+      "title": "返修：一次只修正一個原因",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 6,
+      "sourcePages": "P31～34、P41",
+      "assetKey": "o30",
+      "focus": {
+        "width": 1543,
+        "height": 491,
+        "label": "觀察：先找原因，再局部返修",
+        "mode": "inspect",
+        "regions": [
+          [
+            25,
+            20,
+            455,
+            325
+          ],
+          [
+            555,
+            20,
+            450,
+            325
+          ],
+          [
+            1060,
+            20,
+            450,
+            325
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shutdown",
+      "title": "收工：斷電、清潔與工具歸位",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 6,
+      "sourcePages": "P4、P10～14",
+      "assetKey": "o17"
+    },
+    {
+      "id": "acceptance",
+      "title": "六節課完成｜說得出、做得到、查得出",
+      "chapter": "② 焊接技巧與規範",
+      "lesson": 6,
+      "sourcePages": "P47～50",
+      "assetKey": "o50",
+      "focus": {
+        "width": 1442,
+        "height": 950,
+        "label": "檢查：四階段完成配置",
+        "mode": "inspect",
+        "regions": [
+          [
+            35,
+            25,
+            1370,
+            820
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dip-intro",
+      "title": "延伸｜插件元件與 DIP IC 座",
+      "chapter": "③ DIP 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P22～26",
+      "assetKey": "o27"
+    },
+    {
+      "id": "dip-orientation",
+      "title": "插件安裝｜方向與可讀性",
+      "chapter": "③ DIP 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P22～23",
+      "assetKey": "o25"
+    },
+    {
+      "id": "dip-socket",
+      "title": "IC 座｜定位、焊接與冷卻檢查",
+      "chapter": "③ DIP 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P26、P29",
+      "assetKey": "o27"
+    },
+    {
+      "id": "dip-check",
+      "title": "插件焊點｜沿用基本動作，增加逐腳檢查",
+      "chapter": "③ DIP 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P19、P26～29",
+      "assetKey": "o28"
+    },
+    {
+      "id": "smd-overview",
+      "title": "延伸｜兩端 SMD 元件的六個步驟",
+      "chapter": "④ SMD 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P44",
+      "assetKey": "o39"
+    },
+    {
+      "id": "smd-two-1",
+      "title": "兩端 SMD 步驟1｜預上少量錫",
+      "chapter": "④ SMD 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P44",
+      "assetKey": "c:smd-two-1"
+    },
+    {
+      "id": "smd-two-2",
+      "title": "兩端 SMD 步驟2｜夾持與定位",
+      "chapter": "④ SMD 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P44",
+      "assetKey": "c:smd-two-2"
+    },
+    {
+      "id": "smd-two-3",
+      "title": "兩端 SMD 步驟3｜固定第一端",
+      "chapter": "④ SMD 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P44",
+      "assetKey": "c:smd-two-3"
+    },
+    {
+      "id": "smd-two-4",
+      "title": "兩端 SMD 步驟4｜焊接另一端",
+      "chapter": "④ SMD 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P44",
+      "assetKey": "c:smd-two-4"
+    },
+    {
+      "id": "smd-two-5",
+      "title": "兩端 SMD 步驟5｜冷卻後觀察",
+      "chapter": "④ SMD 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P44",
+      "assetKey": "c:smd-two-5"
+    },
+    {
+      "id": "smd-two-6",
+      "title": "兩端 SMD 步驟6｜檢查接合",
+      "chapter": "④ SMD 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P44",
+      "assetKey": "c:smd-two-6"
+    },
+    {
+      "id": "smd-three-overview",
+      "title": "三腳 SMD｜先定位一腳，再焊其餘腳",
+      "chapter": "④ SMD 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P45",
+      "assetKey": "o40"
+    },
+    {
+      "id": "smd-three-position",
+      "title": "三腳 SMD 局部｜夾持與第一腳",
+      "chapter": "④ SMD 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P45",
+      "assetKey": "c:smd-three-3"
+    },
+    {
+      "id": "smd-three-check",
+      "title": "三腳 SMD 局部｜完成後逐腳核對",
+      "chapter": "④ SMD 元件焊接｜後續單元",
+      "lesson": null,
+      "sourcePages": "P45",
+      "assetKey": "c:smd-three-6"
+    },
+    {
+      "id": "physical-front",
+      "title": "實拍｜零件面：先看固定孔與翻面方向",
+      "chapter": "實物對照｜本次練習板",
+      "lesson": null,
+      "sourcePages": "使用者提供之實物照片（2026-12-08）",
+      "assetKey": "pFront"
+    },
+    {
+      "id": "physical-rear",
+      "title": "實拍｜焊接面：A～N列與左右兩組欄號",
+      "chapter": "實物對照｜本次練習板",
+      "lesson": null,
+      "sourcePages": "使用者提供之實物照片（2026-12-08）",
+      "assetKey": "pRear"
+    }
+  ],
+  "unconfirmed": [
+    "實體板孔距與外形尺寸",
+    "實際烙鐵、線材及焊錫規格",
+    "正反面實體定位",
+    "實物焊點與學生操作",
+    "手機觸控與教室投影",
+    "全班六節課進度",
+    "正式檢定規範適用性"
+  ]
+}

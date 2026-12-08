@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="yucs 可編輯、離線使用的圖片與影片教學教材">
+<title>基礎焊接實習講義</title>
+<style>
+:root{--ink:#253c3c;--muted:#6d7b77;--paper:#f6f7f1;--white:#fff;--line:#dce3d8;--green:#315f51;--green-soft:#e9f0e7;--accent:#deac57;--media-share:65%;font-family:"Segoe UI","Microsoft JhengHei",sans-serif;color:var(--ink);font-size:15px;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}button,input{font:inherit}button{border:1px solid var(--line);border-radius:7px;background:var(--white);color:var(--ink);padding:8px 12px;cursor:pointer;transition:background .15s,box-shadow .15s}button:hover:not(:disabled){background:var(--green-soft);border-color:#b0c4b1}button:disabled{opacity:.4;cursor:default}button.primary{background:var(--green);border-color:var(--green);color:white}button.primary:hover:not(:disabled){background:#244b40}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.danger{color:#a23d32}input{border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%;background:#fff;color:var(--ink)}[hidden]{display:none!important}.muted{color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}.skip-link{position:fixed;left:8px;top:-80px;z-index:90;background:white;padding:12px}.skip-link:focus{top:8px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:88px;padding:16px 28px;background:#fff;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:14px;min-width:0}.brand-symbol{background:var(--green);color:white;border-radius:12px;width:46px;height:46px;display:grid;place-items:center;font-size:29px;flex-shrink:0}.overline{font-size:10px;letter-spacing:2.4px;font-weight:700;color:var(--green)}h1{margin:4px 0 0;font-size:21px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}.top-actions{display:flex;gap:10px;align-items:center;flex-shrink:0}.save-status{font-size:12px;color:var(--muted);max-width:210px}.save-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:7px}.save-status.exported::before{background:#45826c}.icon-button{font-size:24px;padding:3px 11px}.authorbar{padding:10px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fcfdf9;border-bottom:1px solid var(--line)}.tool-group{display:flex;align-items:center;gap:6px}.authorbar button{font-size:12px;padding:7px 10px}.authorbar .tool-group+.tool-group{border-left:1px solid var(--line);padding-left:16px}.draft-banner{padding:10px 28px;background:#fff3d9;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.workspace{display:flex;flex:1;min-height:0;overflow:hidden}.sidebar{width:230px;flex-shrink:0;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 12px 14px;background:#f0f3eb;min-height:0}.sidebar-heading{display:flex;align-items:center;justify-content:space-between;padding:0 10px 16px;font-size:12px;letter-spacing:1px;font-weight:700}.count{font-weight:400;color:var(--muted);letter-spacing:0}.page-list{overflow-y:auto;flex:1;min-height:0;padding:2px 3px}.page-item{display:flex;gap:10px;width:100%;text-align:left;padding:11px 10px;background:transparent;border:1px solid transparent;border-radius:8px;margin-bottom:6px;align-items:baseline}.page-item.active{background:white;border-color:#cad7c5;box-shadow:0 2px 6px #284c3510}.page-item .number{font-size:11px;color:var(--muted);min-width:20px}.page-item.active .number{color:var(--green)}.page-item .page-info{min-width:0}.page-item .page-title{display:block;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.page-item .page-chapter{font-size:10px;color:var(--muted);display:block;margin-top:3px}.add-page{margin-top:12px;border-style:dashed;background:transparent}.sidebar-tip{padding:14px 8px 2px;font-size:11px;color:var(--muted);line-height:1.8}
+.lesson{display:grid;grid-template-columns:minmax(0,var(--media-share)) 14px minmax(0,1fr);flex:1;min-width:0;min-height:0;padding:26px 26px 18px;gap:0}.media-pane{display:flex;flex-direction:column;min-height:0;min-width:0;padding-right:10px}.pane-heading{display:flex;align-items:baseline;gap:12px;justify-content:space-between;font-size:11px;font-weight:650;letter-spacing:1px;min-height:30px}.pane-heading .muted{font-weight:400;letter-spacing:0;max-width:75%;text-align:right}.media-viewport{flex:1;min-height:0;background:#e6eae1;border:1px solid #d8dfd2;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background-image:radial-gradient(#c4cebf 1px,transparent 1px);background-size:18px 18px}.media-viewport img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;transform-origin:center;will-change:transform}.media-viewport.zoomed{cursor:grab;touch-action:none}.media-viewport.dragging{cursor:grabbing}.media-viewport video{width:100%;height:100%;object-fit:contain;background:#171f1b}.empty-media{text-align:center;max-width:480px;padding:30px;line-height:1.8;color:#62735f}.empty-symbol{display:block;font-size:64px;line-height:1.1;color:#78916e;margin-bottom:18px}.empty-media h2{font-size:23px;font-weight:500;color:var(--ink)}.empty-media p{font-size:14px}.empty-media button{margin-top:12px}.media-error{padding:30px;background:#fff3e3;line-height:1.8;overflow-wrap:anywhere}.media-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:48px;padding-top:10px}.media-controls button{font-size:11px;padding:6px 9px}.media-controls .muted{font-size:11px}.media-controls #zoomValue{font-size:11px;min-width:40px;text-align:center}
+.divider{cursor:col-resize;position:relative;touch-action:none;min-height:30px}.divider::after{content:"";position:absolute;width:3px;height:40px;border-radius:8px;background:#b5c2ae;top:50%;left:4px}.divider:hover::after,.divider:focus-visible::after{background:var(--green)}.notes-pane{padding:0 0 18px 22px;min-width:0;min-height:0;overflow-y:auto;scrollbar-gutter:stable}.step-line{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--green);font-size:11px;letter-spacing:1px;margin:3px 0 20px}.step-line #chapterLabel{background:var(--green-soft);padding:6px 9px;border-radius:4px;overflow-wrap:anywhere}#lessonTitle{font-size:clamp(23px,2.05vw,35px);font-weight:600;line-height:1.4;letter-spacing:-.7px;margin:0 0 24px;overflow-wrap:anywhere}.page-meta{display:grid;gap:10px;margin-bottom:18px}.page-meta label{font-size:11px;display:grid;gap:5px;color:var(--muted)}.page-meta input{font-size:14px;padding:7px 9px}.formatbar{display:flex;gap:4px;flex-wrap:wrap;padding:8px;background:var(--green-soft);border:1px solid var(--line);border-radius:8px 8px 0 0}.formatbar button{font-size:11px;padding:5px 7px;min-width:28px;background:#ffffffa8}.note-content{line-height:1.95;font-size:16px;overflow-wrap:anywhere;min-height:150px}.note-content:focus{outline:2px solid #a8bba3;outline-offset:4px}.note-content[contenteditable=true]{background:#fff;border:1px solid var(--line);border-top:0;padding:16px;border-radius:0 0 8px 8px;min-height:220px}.note-content p{margin:0 0 1em}.note-content h2,.note-content h3{font-size:19px;line-height:1.5;margin:1.3em 0 .5em}.note-content ul,.note-content ol{padding-left:24px}.note-content blockquote{margin:20px 0;padding:14px 16px;background:#fff1d4;border-left:3px solid var(--accent);border-radius:0 6px 6px 0;color:#655534}.note-content pre{background:#edf0e9;padding:16px;border-radius:6px;white-space:pre-wrap;font-size:13px;line-height:1.7}.note-content code{font-family:Consolas,monospace}.note-content a{color:var(--green);text-underline-offset:3px}.editor-hint{font-size:11px;color:var(--muted);line-height:1.7;margin:10px 0 18px}.page-actions{border-top:1px solid var(--line);display:flex;gap:5px;flex-wrap:wrap;padding-top:14px;margin-top:22px}.page-actions button{font-size:11px;padding:6px 9px}
+.bottomnav{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 28px;background:#fff;border-top:1px solid var(--line)}.bottomnav button{font-size:12px;min-height:36px}.nav-center{display:flex;align-items:center;gap:20px}.nav-center span{font-size:12px;min-width:42px;text-align:center;color:var(--muted)}.keyboard-hint{font-size:11px;color:var(--muted)}.site-footer{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;padding:8px 14px;font-size:10px;background:#f6f7f1;color:#5f6f63;flex-shrink:0}.site-footer span{overflow-wrap:anywhere}body.teaching .author-only{display:none!important}body.teaching .save-status{display:none}body.menu-hidden .sidebar{display:none}body.teaching .lesson{padding-top:30px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:28px;max-width:500px;width:calc(100% - 32px);box-shadow:0 20px 80px #18302238}dialog::backdrop{background:#20382b55}dialog h2{margin:0 0 22px;font-size:22px}dialog label{display:grid;gap:7px;margin-bottom:16px;font-size:13px}dialog p{font-size:12px;line-height:1.8;color:var(--muted)}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}.toast{position:fixed;bottom:98px;left:50%;transform:translateX(-50%);background:#253c3c;color:#fff;border-radius:8px;padding:14px 20px;max-width:min(90vw,620px);font-size:13px;line-height:1.7;box-shadow:0 8px 24px #0003;z-index:100}
+@media(min-width:1600px){.notes-pane{padding-left:32px}.lesson{padding:32px 38px 22px}.note-content{font-size:18px}.sidebar{width:260px}}
+@media(max-width:1100px){.sidebar{width:190px}.topbar{padding:12px 18px}.authorbar{padding:8px 18px;gap:8px}.authorbar .tool-group+.tool-group{padding-left:8px}.lesson{padding:18px 16px 12px}.notes-pane{padding-left:14px}.keyboard-hint{display:none}.save-status{max-width:130px;font-size:10px}.brand h1{font-size:18px}.top-actions{gap:6px}}
+@media(max-width:760px){body{overflow:auto;height:auto;min-height:100dvh}.topbar{position:sticky;top:0;z-index:15;min-height:76px;padding:12px}.brand-symbol{width:34px;height:34px;font-size:24px;border-radius:8px}.brand{gap:8px}.overline{font-size:8px;letter-spacing:1px}h1{font-size:16px!important}.top-actions #modeBtn{font-size:11px;padding:8px}.save-status{display:none}.authorbar{padding:10px 12px}.authorbar .tool-group{flex-wrap:wrap}.authorbar .tool-group+.tool-group{border:0;padding-left:0}.workspace{overflow:visible;min-height:65dvh}.sidebar{position:fixed;top:78px;bottom:102px;left:0;z-index:20;width:240px;box-shadow:8px 0 26px #18302220;border-top:1px solid var(--line)}.lesson{display:flex;flex-direction:column;padding:16px 12px;overflow:visible}.media-pane{padding:0;min-height:35dvh}.media-viewport{height:42dvh;min-height:220px;flex:none}.notes-pane{padding:22px 6px;overflow:visible}.divider{display:none}.bottomnav{position:sticky;bottom:0;padding:10px 12px;z-index:14}.nav-center{gap:8px}.bottomnav button{padding:7px 9px;font-size:11px}.site-footer{min-height:45px}.empty-media{padding:20px}.empty-symbol{font-size:44px;margin-bottom:8px}.empty-media h2{font-size:20px}.media-controls{padding-top:8px}#lessonTitle{font-size:25px}.note-content{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{body{display:block;height:auto;overflow:visible}.topbar,.authorbar,.sidebar,.bottomnav,.author-only,.media-controls,.divider,.draft-banner{display:none!important}.workspace,.lesson{display:block;overflow:visible}.media-viewport{height:40vh}.notes-pane{overflow:visible;padding:20px 0}.site-footer{background:white}.note-content{border:0!important}button{display:none!important}}
+.speed-control{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.speed-control select{font:inherit;color:var(--ink);background:white;border:1px solid var(--line);border-radius:6px;padding:5px}
+
+.step-focus{position:absolute;pointer-events:none;z-index:1;transform-origin:center;overflow:visible}.focus-current{color:#8e4505;background:#fff1d8;border-left:4px solid #ef8b22;padding:5px 8px;letter-spacing:0;line-height:1.45}.pane-heading.has-focus{min-height:42px;gap:8px}.pane-heading.has-focus #mediaName{max-width:28%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.pane-heading.has-focus #mediaType{font-size:12px;flex:1}.step-focus[hidden]{display:none!important}
+/* Three control groups; preserve the single-column page list. */
+.topbar{display:grid;grid-template-columns:minmax(210px,1fr) auto auto;gap:14px;min-height:64px;padding:8px 18px}
+.brand{gap:10px}.brand-symbol{width:36px;height:36px;font-size:24px;border-radius:9px}.overline{font-size:9px;letter-spacing:1.5px}.brand h1{font-size:20px;line-height:1.25;margin-top:3px}
+.top-navigation{display:flex;align-items:center;justify-content:center;gap:16px;min-width:0}.top-navigation .nav-center{gap:8px}.top-navigation button{font-size:12px;min-height:34px;padding:6px 11px}.top-navigation #navCount{font-size:12px;min-width:52px;text-align:center;color:var(--muted)}
+.top-actions{gap:8px}.top-actions #modeBtn{font-size:12px;padding:7px 11px}.top-actions .icon-button{font-size:22px;padding:2px 9px}.top-actions .save-status{max-width:150px}
+.toc-column{display:flex;flex-direction:column;flex:0 0 220px;width:220px;min-height:0;border-right:1px solid var(--line);background:#f0f3eb}
+.toc-controls{padding:9px 10px 0;flex-shrink:0}.toc-controls button{width:100%;font-size:12px;padding:7px 10px;text-align:left;white-space:nowrap}.menu-icon{margin-right:6px}
+.sidebar{position:static!important;flex:1;width:100%!important;border:0;padding:12px 9px 9px;overflow:hidden;box-shadow:none}.sidebar-heading{padding-bottom:10px}.page-item{padding:9px 8px;margin-bottom:4px}.page-list{padding:1px 2px}
+body.menu-hidden .toc-column{flex-basis:56px;width:56px}body.menu-hidden .toc-controls{padding:9px 4px 0}body.menu-hidden .toc-controls button{text-align:center;padding:7px 3px}body.menu-hidden .menu-label{display:none}body.menu-hidden .menu-icon{margin:0}
+.lesson,body.teaching .lesson{padding:12px 16px 10px}.notes-pane{padding-left:20px;padding-bottom:8px}.step-line{margin-bottom:14px}#lessonTitle{margin-bottom:18px}.media-controls{min-height:40px;padding-top:7px}.pane-heading.has-focus{min-height:38px}
+.site-footer{padding:4px 12px;gap:2px 14px;font-size:10px}.toast{bottom:58px}
+@media(max-width:1150px){.top-navigation .keyboard-hint{display:none}}
+@media(max-width:1100px){.topbar{gap:8px;padding:8px 12px}.brand h1{font-size:18px}.toc-column{flex-basis:190px;width:190px}.lesson,body.teaching .lesson{padding:10px 12px 8px}.notes-pane{padding-left:14px}.top-navigation button{padding:6px 9px}.top-navigation .nav-center{gap:6px}}
+@media(max-width:760px){
+ .topbar{position:sticky;top:0;z-index:40;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;min-height:0;padding:8px 10px}
+ .brand{grid-column:1;grid-row:1;gap:7px}.brand-symbol{width:32px;height:32px;font-size:22px}.brand h1{font-size:16px}.overline{font-size:8px;letter-spacing:1px}
+ .top-actions{grid-column:2;grid-row:1;gap:5px}.top-actions #modeBtn{padding:7px 8px;font-size:11px}.top-actions .icon-button{padding:2px 7px}
+ .top-navigation{grid-column:1/-1;grid-row:2;justify-content:center}.top-navigation .keyboard-hint{display:none}.top-navigation button{font-size:12px;min-height:32px}
+ .toc-column{position:fixed;top:var(--topbar-height,100px);bottom:0;left:0;z-index:30;width:min(280px,86vw);box-shadow:8px 0 26px #18302220}
+ .toc-controls{padding:6px 8px 0}.sidebar{position:static!important;width:100%!important;min-height:0;flex:1;top:auto;bottom:auto;left:auto}
+ body.menu-hidden .toc-column{width:48px;bottom:auto;border:0;background:transparent;box-shadow:none}body.menu-hidden .toc-controls{padding:5px 4px 0}
+ .lesson,body.teaching .lesson{padding:10px 10px 14px}.media-pane{min-height:0}.pane-heading{padding-left:48px;min-height:40px}.pane-heading.has-focus{min-height:44px}.pane-heading.has-focus #mediaName{display:none}
+ .notes-pane{padding:18px 2px}.site-footer{min-height:34px}
+}
+@media print{.toc-column,.top-navigation{display:none!important}}
+
+.course-disclaimer{flex-basis:100%;text-align:center;line-height:1.5}.site-footer{font-size:11px}.media-viewport img{background:#fff}.note-content em{font-size:12px;color:#6d7b77}.release-links{display:grid;gap:7px;padding:0 14px 14px}.release-links a{color:#315f51;font-size:12px;line-height:1.5;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#notes">跳到教學說明</a>
+<header class="topbar">
+  <div class="brand"><span class="brand-symbol" aria-hidden="true">▧</span><div><span class="overline">YUCS · TEACHING STUDIO</span><h1 id="bookHeading">教學 HTML 工作室</h1></div></div>
+  <nav class="top-navigation" aria-label="授課導覽"><div class="nav-center"><button id="prevPage">← 上一頁</button><span id="navCount" aria-live="polite" aria-label="目前頁碼">1 / 1</span><button id="nextPage" class="primary">下一頁 →</button></div><span class="keyboard-hint">← → 翻頁 · Home / End 首末頁</span></nav>
+  <div class="top-actions">
+    <span id="saveStatus" class="save-status" role="status">尚未匯出教材</span>
+    <button id="modeBtn" class="primary">開始授課</button>
+    <button id="fullBtn" class="icon-button" title="全螢幕" aria-label="切換全螢幕">⛶</button>
+  </div>
+</header>
+<div id="draftBanner" class="draft-banner" hidden>找到上次的編輯草稿。草稿只屬於目前瀏覽器。<button id="restoreDraft">恢復草稿</button><button id="dismissDraft">略過</button></div>
+<div class="authorbar author-only" aria-label="教材製作工具">
+  <div class="tool-group"><button id="newBook">新教材</button><button id="openProject">開啟專案</button><button id="bookSettings">教材設定</button></div>
+  <div class="tool-group"><button id="addMedia">＋ 加入圖片／影片</button><button id="relinkMedia">補齊素材</button></div>
+  <div class="tool-group"><button id="importNotes">匯入說明</button><button id="exportNotes">匯出說明</button><button id="exportProject">匯出專案 JSON</button><button id="exportZip" class="primary">匯出完整教材 ZIP</button></div>
+</div>
+<div class="workspace">
+  <div class="toc-column"><div class="toc-controls"><button id="toggleMenu" aria-label="開啟或收起教材目錄" aria-expanded="true" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true">☰</span><span class="menu-label">目錄</span></button></div>
+  <aside id="sidebar" class="sidebar" aria-label="教材目錄">
+    <div class="sidebar-heading"><span>教材目錄</span><span id="pageTotal" class="count">0 頁</span></div>
+    <nav class="release-links" data-web-release-links aria-label="教材下載與說明"><a href="./downloads/basic-soldering-v1.2.1.zip" download>下載原版離線教材（ZIP，12.4 MB）</a><a href="./使用說明.html">使用說明與教師備課</a></nav>
+    <div id="pageList" class="page-list"></div>
+    <button id="addPage" class="add-page author-only">＋ 新增文字頁</button>
+    <div class="sidebar-tip author-only">加入素材時，依檔名前綴與數字自然排序。<br>文字頁也能單獨使用。</div>
+  </aside></div>
+  <main id="lesson" class="lesson">
+    <section class="media-pane" aria-label="圖片或影片教學">
+      <div class="pane-heading"><span id="mediaType">教學畫面</span><span id="mediaName" class="muted"></span></div>
+      <div id="mediaViewport" class="media-viewport"><div class="empty-media"><span class="empty-symbol">▧</span><h2>從一張圖片開始</h2><p>加入圖片或影片，再於右側編寫說明。<br>完成後匯出教材，整個資料夾就能帶走。</p><button id="emptyAddMedia" class="primary author-only">選擇圖片／影片</button></div></div>
+      <div class="media-controls">
+        <div id="imageTools" class="tool-group" hidden><button id="zoomOut" aria-label="縮小圖片">−</button><span id="zoomValue">100%</span><button id="zoomIn" aria-label="放大圖片">＋</button><button id="zoomReset">完整圖片</button><button id="focusToggle" aria-label="切換本步區域標示與原圖" aria-pressed="false" hidden>顯示原圖</button></div>
+        <label id="videoSpeedLabel" class="speed-control" hidden>播放速度 <select id="videoSpeed" aria-label="播放速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+        <div class="tool-group author-only"><button id="replaceMedia">更換素材</button><button id="removeMedia">移除素材</button></div>
+        <span id="mediaHint" class="muted"></span>
+      </div>
+    </section>
+    <div id="divider" class="divider" role="separator" aria-label="調整圖片與文字寬度" aria-orientation="vertical" aria-valuemin="35" aria-valuemax="80" aria-valuenow="65" tabindex="0"></div>
+    <section id="notes" class="notes-pane" aria-label="教學文字說明" tabindex="-1">
+      <div class="step-line"><span id="chapterLabel">準備開始</span><span id="pageNumber">01 / 01</span></div>
+      <div class="author-only page-meta"><label>章節<input id="chapterInput" maxlength="100" placeholder="例如：準備工作"></label><label>標題<input id="titleInput" maxlength="200" placeholder="輸入本頁標題"></label></div>
+      <h2 id="lessonTitle">建立你的教學教材</h2>
+      <div id="formatbar" class="formatbar author-only" role="toolbar" aria-label="文字格式">
+        <button data-command="bold" aria-label="粗體"><strong>B</strong></button><button data-command="italic" aria-label="斜體"><em>I</em></button>
+        <button data-block="p">內文</button><button data-block="h3">小標題</button><button data-command="insertUnorderedList">條列</button><button data-command="insertOrderedList">編號</button>
+        <button data-block="blockquote">重點框</button><button data-block="pre">程式碼</button><button id="insertLink">連結</button><button data-command="removeFormat">清除格式</button>
+      </div>
+      <div id="noteEditor" class="note-content" role="textbox" aria-label="本頁說明文字，可編輯" aria-multiline="true" contenteditable="true"></div>
+      <div class="editor-hint author-only">內容會嘗試保存為瀏覽器草稿。請匯出完整教材 ZIP，才有可攜帶的教材與媒體。</div>
+      <div class="page-actions author-only"><button id="moveUp">↑ 上移</button><button id="moveDown">↓ 下移</button><button id="duplicatePage">複製頁面</button><button id="deletePage" class="danger">刪除頁面</button></div>
+    </section>
+  </main>
+</div>
+
+<footer class="site-footer"><span>© __PAGES_BUILD_YEAR__ yucs. 版權所有。</span><span>程式部署時間：<time datetime="__PAGES_BUILD_DATETIME__">__PAGES_BUILD_TIME__</time></span><span>引擎發行時間：2026-12-08 17:19 Asia/Taipei</span><span>教材建置時間：2026-12-08 17:34 Asia/Taipei</span><span id="exportTime"></span><span class="course-disclaimer">本教材供教學練習使用。焊接須在教師指導下操作，依現場設備、材料與安全規範執行；示意圖不作實體尺寸或正式檢定合格的依據。</span></footer>
+<dialog id="settingsDialog"><form id="settingsForm"><h2>教材設定</h2><label>教材名稱<input id="bookTitleInput" required maxlength="200"></label><label>副標題<input id="bookSubtitleInput" maxlength="400"></label><p>程式版本時間由建置紀錄固定寫入。教材匯出時間另行記錄。</p><div class="dialog-actions"><button type="button" id="closeSettings">取消</button><button type="submit" class="primary">套用設定</button></div></form></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<input id="mediaFiles" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif,video/mp4,video/webm,video/ogg" multiple hidden>
+<input id="projectFile" type="file" accept=".json,application/json" hidden>
+<input id="notesFile" type="file" accept=".json,application/json" hidden>
+<script id="bookData" type="application/json">{"book":{"format":"yucs-teaching-book","version":1,"bookId":"yucs-basic-soldering-ch02-v1","title":"基礎焊接實習講義","subtitle":"六節課主線｜P47～50基礎練習板；DIP、SMD為後續單元","pages":[{"id":"goal","title":"六節課：從試焊到完成基礎練習板","chapter":"課程導覽","notesHtml":"\u003cp>\u003cstrong>課程目標\u003c/strong>｜用不同焊點練熟烙鐵操作，完成與原圖相同配置的基礎練習板。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先看完成圖：左側單孔練習，中段跳線、直線及轉角，右側 T 型與十字型接線。\u003c/li>\u003cli>每次只練一個動作：看示範 → 自己操作 → 檢查 → 修正。\u003c/li>\u003cli>這塊板是焊接技巧練習板，沒有指定供電或功能電路。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>會控制加熱位置與送錫量。\u003c/li>\u003cli>會辨識接合不良、意外連錫並修正。\u003c/li>\u003c/ul>\u003cblockquote>P47～50 不含 DIP 或 SMD 元件。兩者放在本講義後續單元，不列入本次六節課。\u003c/blockquote>\u003cp>\u003cstrong>教師提示：\u003c/strong>投影時用「＋」放大，拖移看局部；按「完整圖片」還原。可收起目錄或調整圖文分隔線。\u003c/p>\u003cp>\u003cem>來源：CH02PPT 原投影片 P47～50。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p50-img50.png","kind":"image","mime":"image/png","size":732512,"alt":"六節課：從試焊到完成基礎練習板；來源 CH02PPT P47～50"}},{"id":"six-lessons","title":"六節課的練習順序","chapter":"課程導覽","notesHtml":"\u003cp>\u003cstrong>課程安排\u003c/strong>｜先學工具與基本動作，再逐區完成練習板。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>第1節：工具、安全、烙鐵操作及基本焊接示範。\u003c/li>\u003cli>第2節：單孔焊接、錫量控制與焊點判讀。\u003c/li>\u003cli>第3節：除錫、跳線剝皮、成形、安裝與焊接。\u003c/li>\u003cli>第4節：直線、90°及135°轉角焊接。\u003c/li>\u003cli>第5節：T 型、十字型及綜合接線。\u003c/li>\u003cli>第6節：完成、檢查、返修及收工。\u003c/li>\u003c/ol>\u003cblockquote>每節均安排教師示範與學生操作。單節分鐘數尚未指定，操作量由教師依進度調整。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P3～50。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p47-img44.png","kind":"image","mime":"image/png","size":639499,"alt":"六節課的練習順序；來源 CH02PPT P3～50"}},{"id":"safe-bench","title":"第1節｜先整理安全工作區","chapter":"① 手工具使用介紹","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜開始加熱前，先完成桌面與工具安全檢查。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>戴妥護目鏡，整理長髮與鬆動衣物；桌上留出不易碰撞的操作空間。\u003c/li>\u003cli>烙鐵架放在慣用手方便拿取的位置，電線不跨越工作區；熱烙鐵每次放回架上。\u003c/li>\u003cli>確認抽煙裝置有效，臉避開焊煙；操作區不飲食。\u003c/li>\u003cli>剪腳、剪線時控制廢料方向，收集廢錫與線頭；收工後洗手。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>桌面、電線、抽煙與烙鐵架已就位。\u003c/li>\u003cli>知道熱烙鐵不能直接放桌面，也不能用手確認溫度。\u003c/li>\u003c/ul>\u003cblockquote>照片是烙鐵架示例；教室的設備位置及抽煙方式由教師現場確認。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P3、P10～14。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>\u003cp>補充依據：\u003ca href=\"https://www.hse.gov.uk/pubns/indg248.pdf\">HSE：松香助焊劑焊煙控制\u003c/a>（查核：2026-12-08；連結需網路）\u003c/p>","media":{"file":"ch02-p11-img15.jpg","kind":"image","mime":"image/jpeg","size":22561,"alt":"第1節｜先整理安全工作區；來源 CH02PPT P3、P10～14"}},{"id":"long-nose","title":"尖嘴鉗：夾持、定位與折線","chapter":"① 手工具使用介紹","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜用鉗口控制細線，折出需要的形狀。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>握住握柄，讓鉗口夾住預定彎折的位置。\u003c/li>\u003cli>先量孔距，再折線；用短而受控的動作調整。\u003c/li>\u003cli>夾持元件時避開脆弱本體，不硬拉接腳。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>線形整齊，夾持穩定。\u003c/li>\u003cli>工具未夾傷元件或拉扯焊盤。\u003c/li>\u003c/ul>\u003cblockquote>尖嘴鉗的夾持、折線與散熱用途不同；不要長時間硬夾或以工具替代正確的加熱控制。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P4～5。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p05-img10.jpg","kind":"image","mime":"image/jpeg","size":66075,"alt":"尖嘴鉗：夾持、定位與折線；來源 CH02PPT P4～5"}},{"id":"side-cutter","title":"斜口鉗：剪線並控制廢料","chapter":"① 手工具使用介紹","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜剪斷軟銅線、元件餘腳，避免線頭飛散。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先確認要剪的位置，戴妥護目鏡。\u003c/li>\u003cli>用鉗口合適位置剪切，同時控制短線頭，避免朝自己或他人方向飛出。\u003c/li>\u003cli>廢線頭集中放入容器，不留在板上。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>切口位置符合本次示範。\u003c/li>\u003cli>板面與桌面沒有散落導電碎屑。\u003c/li>\u003c/ul>\u003cblockquote>不使用電子用斜口鉗剪鋼絲或超出工具能力的線材。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P6。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p06-img11.png","kind":"image","mime":"image/png","size":348559,"alt":"斜口鉗：剪線並控制廢料；來源 CH02PPT P6"}},{"id":"wire-stripper","title":"剝線鉗：去外皮、不傷線芯","chapter":"① 手工具使用介紹","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜選對剝線孔，剝出足夠焊接的線芯。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>依實際線徑選擇剝線孔，先在剩料試剝。\u003c/li>\u003cli>依板孔距與插入需求量長，剝除兩端外皮。\u003c/li>\u003cli>檢查銅芯是否被割傷、變細或折斷。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>外皮切口整齊，銅芯完整。\u003c/li>\u003cli>兩端裸露長度能配合插裝，沒有過長外露。\u003c/li>\u003c/ul>\u003cblockquote>照片上的尺寸是該工具規格；課堂線徑以教師提供的線材為準。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P7。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p07-img13.jpg","kind":"image","mime":"image/jpeg","size":81919,"alt":"剝線鉗：去外皮、不傷線芯；來源 CH02PPT P7"}},{"id":"solder-wire","title":"認識焊錫與助焊劑","chapter":"① 手工具使用介紹","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜看懂焊錫標示，知道焊錫合金與烙鐵溫度是不同概念。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>查看線軸／包裝的合金、線徑與助焊劑標示。\u003c/li>\u003cli>Sn60Pb40 的熔化範圍約183～190°C；Sn63Pb37 為183°C共晶。\u003c/li>\u003cli>無鉛合金的條件不同，依教師本次示範的材料與設備操作。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>能指出本次使用的焊錫標示。\u003c/li>\u003cli>不把合金熔點直接當成烙鐵設定溫度。\u003c/li>\u003c/ul>\u003cblockquote>課堂實際焊錫合金、線徑及烙鐵設定尚待現場核對；教材不指定一個適用全部設備的溫度。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P8～9。P8 的熔點敘述已依合金溫度表修正。\u003c/em>\u003c/p>\u003cp>補充依據：\u003ca href=\"https://www.kester.com/knowledge-base/alloy-temperature-chart\">Kester：焊錫合金熔化範圍\u003c/a>（查核：2026-12-08；連結需網路）\u003c/p>","media":{"file":"ch02-p09-img14.jpg","kind":"image","mime":"image/jpeg","size":11749,"alt":"認識焊錫與助焊劑；來源 CH02PPT P8～9"}},{"id":"iron-care","title":"烙鐵：清潔、上錫與放回架上","chapter":"① 手工具使用介紹","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜保持烙鐵頭能有效傳熱，建立每次使用的習慣。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>檢查握柄與電線狀況，再由教師示範加熱與確認可用狀態。\u003c/li>\u003cli>依設備說明使用微濕海綿或適用的清潔方式，去除氧化物與多餘焊錫。\u003c/li>\u003cli>烙鐵頭保留適量薄錫膜，操作間隙放回烙鐵架。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>能穩定持握，熱端不朝向他人。\u003c/li>\u003cli>錫能潤濕烙鐵頭，接觸接合處時能傳熱。\u003c/li>\u003c/ul>\u003cblockquote>不要用砂紙或銼刀磨鍍層烙鐵頭；待機、關機與保養依設備說明執行。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P10～14。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>\u003cp>補充依據：\u003ca href=\"https://www.hakko.com/japan/hikaru/pages/story4.html\">HAKKO：接合處加熱、送錫與移開順序\u003c/a>（查核：2026-12-08；連結需網路）\u003c/p>","media":{"file":"ch02-p14-img17.jpg","kind":"image","mime":"image/jpeg","size":68660,"alt":"烙鐵：清潔、上錫與放回架上；來源 CH02PPT P10～14"}},{"id":"board-sides","title":"認識萬用板的兩面與方向","chapter":"① 手工具使用介紹","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜分清零件面、焊接面，翻面後仍找得到同一個孔。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>本次使用與P47～50圖示同類的獨立圓形焊盤萬用板。\u003c/li>\u003cli>沒有銅焊盤的一面放置跳線；有圓形焊盤的一面進行本練習的配線與焊接。\u003c/li>\u003cli>先在板邊選定定位角，翻面時以同一實體角確認左右關係。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>能指出同一孔在兩面的對應位置。\u003c/li>\u003cli>先核對孔數、孔距及板型，再裁切線材。\u003c/li>\u003c/ul>\u003cblockquote>這張照片列出兩種板材範例，不能把其尺寸自動套到P47～50。主練習圖繪有24欄×14列孔位；實物規格及實際翻面對應仍由教師課前核對。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P15～16、P47～50。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>\u003cp>\u003cstrong>本次實物對照：\u003c/strong>第58、59頁已加入使用者提供的正反面原尺寸照片。焊接面可見A～N列、左右各一組1～12欄及四角固定孔；孔距與外形尺寸仍未量測。\u003c/p>","media":{"file":"ch02-p16-img18.png","kind":"image","mime":"image/png","size":1075665,"alt":"認識萬用板的兩面與方向；來源 CH02PPT P15～16、P47～50"}},{"id":"wire-types","title":"分清裸銅線與絕緣單心線","chapter":"① 手工具使用介紹","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜依原圖選用導線，不把不同用途的線材混用。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>鍍錫銅線用於本練習板焊接面的直線、轉角及接合。\u003c/li>\u003cli>絕緣單心線用於P48零件面的跳線，僅剝除需要焊接的兩端。\u003c/li>\u003cli>先整線、量長、彎折，再進行焊接。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>能說出本步需要哪一種線。\u003c/li>\u003cli>線徑能穿過實物板孔，裸露長度適當。\u003c/li>\u003c/ul>\u003cblockquote>線材長度以實物孔位量取。教材畫面縮放後不能當作1:1裁線尺。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P17～18。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p17-img19.jpg","kind":"image","mime":"image/jpeg","size":18801,"alt":"分清裸銅線與絕緣單心線；來源 CH02PPT P17～18"}},{"id":"five-actions","title":"第1節示範｜一次焊接的五個動作","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜先看教師完整示範，再在指定練習孔試焊。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>準備：固定板子與被焊物，清潔並適量上錫。\u003c/li>\u003cli>加熱：讓烙鐵同時接觸要接合的金屬。\u003c/li>\u003cli>送錫：把適量錫線送到已加熱的接合處。\u003c/li>\u003cli>先移開錫線，再移開烙鐵。\u003c/li>\u003cli>保持工件不動，等待焊錫凝固後檢查。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>不是只把熔錫抹到未加熱的線上。\u003c/li>\u003cli>能清楚做出移開錫線與移開烙鐵的先後順序。\u003c/li>\u003c/ul>\u003cblockquote>原圖以元件接腳說明基本動作；本節先用單孔／導線練習。不可為了追秒數而持續加熱。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P27～29。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>\u003cp>補充依據：\u003ca href=\"https://www.hakko.com/japan/hikaru/pages/story4.html\">HAKKO：接合處加熱、送錫與移開順序\u003c/a>（查核：2026-12-08；連結需網路）\u003c/p>","media":{"file":"ch02-p29-img28.jpg","kind":"image","mime":"image/jpeg","size":72841,"alt":"第1節示範｜一次焊接的五個動作；來源 CH02PPT P27～29"}},{"id":"heat-both","title":"加熱：烙鐵接觸接合的兩側","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜看清楚烙鐵頭碰在哪裡，讓兩側金屬都能受熱。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>固定工件，調整到看得見焊盤與導線的位置。\u003c/li>\u003cli>用烙鐵頭能有效傳熱的部位接觸接合處。\u003c/li>\u003cli>接觸穩定後再送錫，避免烙鐵在板上亂推。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>錫能在接合處流動並潤濕。\u003c/li>\u003cli>沒有只加熱空氣、只碰焊錫或持續頂壓焊盤。\u003c/li>\u003c/ul>\u003cblockquote>圖為原示意圖的局部，角度用於理解接觸位置；實際握持與熱量控制依現場示範。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P29。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>\u003cp>補充依據：\u003ca href=\"https://www.hakko.com/japan/hikaru/pages/story4.html\">HAKKO：接合處加熱、送錫與移開順序\u003c/a>（查核：2026-12-08；連結需網路）\u003c/p>","media":{"file":"focus-p29-heat.png","kind":"image","mime":"image/png","size":82996,"alt":"加熱：烙鐵接觸接合的兩側；來源 CH02PPT P29"}},{"id":"feed-right","title":"送錫：少量、連續觀察","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜用焊錫的流動情況控制送錫量。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>將錫線靠近已受熱的接合處。\u003c/li>\u003cli>觀察錫是否沿焊盤與導線展開，逐步補足。\u003c/li>\u003cli>錫量適當就停止送錫，不把焊點堆成大球。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>接合處有潤濕，形狀與本次良好樣本相符。\u003c/li>\u003cli>相鄰應隔離的焊盤沒有被多餘錫連住。\u003c/li>\u003c/ul>\u003cblockquote>P47～50用圓形表示已焊位置，不代表每個實物焊點都要堆成半球。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P29。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p29-feed.png","kind":"image","mime":"image/png","size":92217,"alt":"送錫：少量、連續觀察；來源 CH02PPT P29"}},{"id":"withdraw-cool","title":"離開與冷卻：順序要清楚","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>第1節\u003c/strong>｜分開兩個離開動作，避免焊點在凝固時被移動。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>錫量適當時，先移開錫線。\u003c/li>\u003cli>確認接合處潤濕後，再移開烙鐵。\u003c/li>\u003cli>工件保持不動，讓焊錫凝固；烙鐵放回架上。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>沒有邊拉線邊凝固，也沒有以烙鐵反覆揉焊點。\u003c/li>\u003cli>冷卻後再做外觀檢查。\u003c/li>\u003c/ul>\u003cblockquote>加熱時間依材料、焊盤及設備而異。原教材的2～4秒只能作情境參考，不能當所有焊點的硬性規則。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P28～29。依P29圖示與官方教學釐清P28的移開順序。\u003c/em>\u003c/p>\u003cp>補充依據：\u003ca href=\"https://www.hakko.com/japan/hikaru/pages/story4.html\">HAKKO：接合處加熱、送錫與移開順序\u003c/a>（查核：2026-12-08；連結需網路）\u003c/p>","media":{"file":"focus-p29-withdraw.png","kind":"image","mime":"image/png","size":156915,"alt":"離開與冷卻：順序要清楚；來源 CH02PPT P28～29"}},{"id":"single-map","title":"第2節｜單孔焊接練習區","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：左側六直欄單孔焊接\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第2節\u003c/strong>｜在指定區域重複練習，讓每一點的錫量與動作穩定。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先辨認左側已焊示意區與右側保留區。\u003c/li>\u003cli>教師先示範一點；學生先做少量幾點，停下來比對。\u003c/li>\u003cli>檢查後再繼續，不急著一次焊滿整區。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>位置與教師指定練習區一致。\u003c/li>\u003cli>每點獨立，沒有把相鄰焊盤連成片。\u003c/li>\u003c/ul>\u003cblockquote>第7直列保留作除錫練習；實際順序由教師分段指定。不要在尚未檢查前把右側未練習區全部上錫。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P47。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>\u003cp>\u003cstrong>實物提醒：\u003c/strong>四角大孔是固定孔，不作焊點；圖上白色十字作定位參照。\u003c/p>","media":{"file":"ch02-p47-img44.png","kind":"image","mime":"image/png","size":639499,"alt":"第2節｜單孔焊接練習區；來源 CH02PPT P47","focus":{"width":1448,"height":996,"label":"本步：左側六直欄單孔焊接","mode":"work","regions":[[63,67,340,787]]}}},{"id":"solder-amount","title":"錫量判讀：過多、適中、過少","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>觀察：中間為錫量適中示例\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本頁觀察區；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第2節\u003c/strong>｜把完成位置圖與真實焊點外觀分開判讀。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>比較原圖三個焊點，觀察錫是否潤濕焊盤與接合物。\u003c/li>\u003cli>過多時先停止補錫，必要時依示範除去多餘錫。\u003c/li>\u003cli>不足時先檢查加熱與接觸，再補適量焊錫。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>接合完整，沒有意外連錫。\u003c/li>\u003cli>以本次材料的良好樣本比較，不能只看亮不亮。\u003c/li>\u003c/ul>\u003cblockquote>含鉛與無鉛焊點可能有不同表面光澤；不亮不等於冷焊，還要看潤濕、接合及缺陷。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P30。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>\u003cp>補充依據：\u003ca href=\"https://www.kester.com/knowledge-base/faq\">Kester：合金外觀與潤濕差異\u003c/a>（查核：2026-12-08；連結需網路）\u003c/p>","media":{"file":"focus-p30-good-amount.png","kind":"image","mime":"image/png","size":189690,"alt":"錫量判讀：過多、適中、過少；來源 CH02PPT P30","focus":{"width":500,"height":425,"label":"觀察：中間為錫量適中示例","mode":"inspect","regions":[[162,80,145,245]]}}},{"id":"poor-joints","title":"辨認未接合與過熱的線索","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>觀察：紅箭頭處的接合異常\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本頁觀察區；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第2節\u003c/strong>｜看到外觀異常時，先找原因再修正。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>觀察焊錫是否只是包住導線，卻沒有潤濕接合。\u003c/li>\u003cli>檢查髒污、氧化、接觸不足與加熱過久等可能原因。\u003c/li>\u003cli>停止反覆加熱，冷卻後請教師確認，再修正。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>能指出照片裡的可疑接合位置。\u003c/li>\u003cli>知道外觀與導通檢查各有用途。\u003c/li>\u003c/ul>\u003cblockquote>圖中是教材示例。單靠外觀或導通聲，均不能證明焊點的全部機械可靠度。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P31～32。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p32-img30.jpg","kind":"image","mime":"image/jpeg","size":61810,"alt":"辨認未接合與過熱的線索；來源 CH02PPT P31～32","focus":{"width":1543,"height":491,"label":"觀察：紅箭頭處的接合異常","mode":"inspect","regions":[[25,20,455,325],[555,20,450,325],[1060,20,450,325]]}}},{"id":"single-repeat","title":"單孔練習：做一小區就檢查一次","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：左側單孔區分段練習\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第2節\u003c/strong>｜在重複動作中練出一致性。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>從指定起點依序完成一小區，避免跳來跳去漏點。\u003c/li>\u003cli>每點依「加熱 → 送錫 → 離錫 → 離鐵 → 靜置」操作。\u003c/li>\u003cli>停下來比對錫量、連錫及銅箔狀況，再完成其餘區域。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>沒有未處理的漏點或意外連錫。\u003c/li>\u003cli>焊盤未翹起，位置與原圖相符。\u003c/li>\u003c/ul>\u003cblockquote>看到焊盤鬆動、焦黑或遲遲不潤濕時立即停手，請教師確認。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P47。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>\u003cp>四角大固定孔不焊；先做少量焊盤、檢查後再繼續。\u003c/p>","media":{"file":"ch02-p47-img44.png","kind":"image","mime":"image/png","size":639499,"alt":"單孔練習：做一小區就檢查一次；來源 CH02PPT P47","focus":{"width":1448,"height":996,"label":"本步：左側單孔區分段練習","mode":"work","regions":[[63,67,340,787]]}}},{"id":"desolder-tool","title":"第3節｜吸錫器的操作","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>依序1→2→3：上膛、加熱、吸錫\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第3節\u003c/strong>｜學會移除焊錫，為返修與接續練習做準備。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>吸錫器離開板面上方後上膛，避免廢錫掉到板上。\u003c/li>\u003cli>用烙鐵加熱待除錫處，使焊錫充分熔化。\u003c/li>\u003cli>依示範將吸嘴靠近接合處並操作吸錫，再檢查是否需要下一次。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>能移除多餘錫，焊盤保持完整。\u003c/li>\u003cli>沒有刮、撬或硬拉板上導線。\u003c/li>\u003c/ul>\u003cblockquote>吸嘴與被焊物可能仍熱；未吸淨時先檢查原因，不長時間頂壓銅箔。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P12、P33～34。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p34-img31.jpg","kind":"image","mime":"image/jpeg","size":67035,"alt":"第3節｜吸錫器的操作；來源 CH02PPT P12、P33～34","focus":{"width":1417,"height":484,"label":"依序1→2→3：上膛、加熱、吸錫","mode":"work","regions":[[70,10,355,265],[510,10,365,265],[965,10,365,265]]}}},{"id":"seventh-column","title":"左半部第7直欄：上錫後再除錫","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：焊接面左半部第7直欄\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第3節\u003c/strong>｜讓同一區域完成上錫與除錫兩種操作。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>焊接面朝上、A列在上，先找左半部第一組1～12中的第7直欄；不要誤認右半部的7。\u003c/li>\u003cli>依教師指定先上錫，再用吸錫器移除。\u003c/li>\u003cli>檢查孔是否可用、焊盤是否完整，清除散落廢錫。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>除錫位置正確，沒有誤吸其他區。\u003c/li>\u003cli>孔與焊盤可接續使用。\u003c/li>\u003c/ul>\u003cblockquote>定位以本圖的焊接面觀看方向說明。實物翻面後不可直接沿用畫面左右。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P47。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p47-img44.png","kind":"image","mime":"image/png","size":639499,"alt":"第七直列：上錫後再除錫；來源 CH02PPT P47","focus":{"width":1448,"height":996,"label":"本步：焊接面左半部第7直欄","mode":"work","regions":[[402,67,53,787]]}}},{"id":"jumper-map","title":"工作二｜跳線的兩面要一起核對","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：兩組跳線的正反面位置\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第3節\u003c/strong>｜先完成一條跳線，再依圖重複。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>上圖是零件面跳線，下圖是焊接面示意。\u003c/li>\u003cli>先用實物核對同一組孔，再做一條跳線試裝。\u003c/li>\u003cli>原圖兩組各14條，共28條；是否分次完成由教師指定。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>跳線位置與原圖相符。\u003c/li>\u003cli>每條的兩端孔位、平貼程度與裸露線長一致。\u003c/li>\u003c/ul>\u003cblockquote>「跨兩空格」表示兩端之間留兩個孔位，不能誤讀成只跨兩個孔距。長度需在實物上試裝，不能量螢幕。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P48。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p48-img46.png","kind":"image","mime":"image/png","size":461725,"alt":"工作二｜跳線的兩面要一起核對；來源 CH02PPT P48","focus":{"width":877,"height":1220,"label":"本步：兩組跳線的正反面位置","mode":"work","regions":[[270,100,310,480],[270,645,310,485]]}}},{"id":"jumper-strip","title":"跳線步驟1｜量長與剝皮","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>第3節\u003c/strong>｜依本次板孔製作尺寸一致的跳線。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先在實物上找出兩端孔位，留出穿孔及焊接所需線長。\u003c/li>\u003cli>選對剝線孔，剝開兩端外皮。\u003c/li>\u003cli>檢查銅芯無傷後，保留一條合適樣本供其餘跳線比對。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>絕緣外皮保留在跨越區，兩端銅芯完整。\u003c/li>\u003cli>每條長度依P48實物孔位調整。\u003c/li>\u003c/ul>\u003cblockquote>P36示例的尺寸用於解說製作方法；本練習不直接照抄該長度。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P35～36、P48。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p36-strip-wire.png","kind":"image","mime":"image/png","size":152186,"alt":"跳線步驟1｜量長與剝皮；來源 CH02PPT P35～36、P48"}},{"id":"jumper-bend","title":"跳線步驟2｜折腳與試插","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>第3節\u003c/strong>｜兩端折腳對準孔位，插入後不扭斜。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>用尖嘴鉗固定彎折點，折出與孔距相符的兩端接腳。\u003c/li>\u003cli>從零件面插入，確認外皮與板面位置。\u003c/li>\u003cli>若兩孔對不上，取下調整，不硬推到板上。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>跳線平直，不拉緊、不拱高。\u003c/li>\u003cli>兩端方向整齊，線芯沒有因反覆彎折受損。\u003c/li>\u003c/ul>\u003cp>\u003cem>來源：CH02PPT 原投影片 P36、P48。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p36-bend-wire.png","kind":"image","mime":"image/png","size":307284,"alt":"跳線步驟2｜折腳與試插；來源 CH02PPT P36、P48"}},{"id":"jumper-front","title":"跳線步驟3｜零件面定位","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：零件面兩組跳線\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第3節\u003c/strong>｜先把位置與形狀做對，再翻面焊接。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>依原圖分組安裝，先一條、檢查後再增加。\u003c/li>\u003cli>用板邊定位角確認翻面前後關係。\u003c/li>\u003cli>採教師示範的方式固定，避免翻面時跳線掉出。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>跨孔數與分組位置一致。\u003c/li>\u003cli>絕緣線段平貼、排列整齊。\u003c/li>\u003c/ul>\u003cblockquote>本圖不按實體比例顯示；正反面對應須以板上同一實體孔核對。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P48。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p48-front-jumpers.png","kind":"image","mime":"image/png","size":62658,"alt":"跳線步驟3｜零件面定位；來源 CH02PPT P48","focus":{"width":850,"height":515,"label":"本步：零件面兩組跳線","mode":"work","regions":[[260,16,145,485],[426,16,145,485]]}}},{"id":"jumper-rear","title":"跳線步驟4｜焊接、剪餘腳與檢查","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：跳線穿孔後的焊接位置\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第3節\u003c/strong>｜在焊接面接合跳線兩端，完成後回看兩面。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>固定跳線，讓烙鐵同時加熱接腳與焊盤後送錫。\u003c/li>\u003cli>依本次示範處理元件／跳線餘腳，避免短線頭飛散。\u003c/li>\u003cli>回看零件面是否平貼，再看焊接面有無接合不良或連錫。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>導線與焊盤確實接合。\u003c/li>\u003cli>餘腳不碰到其他線路，板上無線頭廢錫。\u003c/li>\u003c/ul>\u003cblockquote>跳線穿孔餘腳與焊接面配線的線端處理是不同情境；焊接面轉角線要先成形，勿焊好後再硬折。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P19、P36、P48。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p48-rear-jumpers.png","kind":"image","mime":"image/png","size":334713,"alt":"跳線步驟4｜焊接、剪餘腳與檢查；來源 CH02PPT P19、P36、P48","focus":{"width":850,"height":515,"label":"本步：跳線穿孔後的焊接位置","mode":"work","regions":[[260,15,145,485],[426,15,145,485]]}}},{"id":"straighten-wire","title":"第4節｜先把裸銅線整直","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>第4節\u003c/strong>｜直線先整理好，後續才能平貼與量長。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>量取本次需要的短線段，用兩把鉗子依教師示範整線。\u003c/li>\u003cli>保持鉗子與線段遠離臉部，控制拉力，避免線材斷裂飛出。\u003c/li>\u003cli>檢查直度後，再量孔距與折線。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>線段平直，沒有明顯扭曲或夾傷。\u003c/li>\u003cli>不把整線拉力傳到已焊好的焊盤。\u003c/li>\u003c/ul>\u003cp>\u003cem>來源：CH02PPT 原投影片 P37～38。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p38-img33.jpg","kind":"image","mime":"image/jpeg","size":136885,"alt":"第4節｜先把裸銅線整直；來源 CH02PPT P37～38"}},{"id":"straight-corner-map","title":"工作三｜先看直線與轉角配置","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：兩側長線與90°／135°轉角\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第4節\u003c/strong>｜依圖做直線與90°、135°轉角，保留後續接線區。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>找出中段兩條主要直線與其轉角。\u003c/li>\u003cli>先在板上量取各段長度與彎折點，再於板外成形。\u003c/li>\u003cli>分段定位、焊接及檢查，右側空白區留待工作四。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>位置與原圖一致，導線平貼。\u003c/li>\u003cli>轉角先成形，沒有焊後硬折拉扯焊盤。\u003c/li>\u003c/ul>\u003cblockquote>原P39文字的「153度」與前文、圖示不一致；本講義依P20及圖2-12採135°。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P49。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p49-img48.png","kind":"image","mime":"image/png","size":715977,"alt":"工作三｜先看直線與轉角配置；來源 CH02PPT P49","focus":{"width":1460,"height":963,"label":"本步：兩側長線與90°／135°轉角","mode":"work","regions":[[455,45,230,790],[730,45,233,790]]}}},{"id":"straight-join","title":"直線焊接：固定、分段、檢查","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>依序1→2→3：固定、整平、預先彎線\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第4節\u003c/strong>｜控制導線位置與各焊點錫量。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>依示範固定起點與導線，確認線段平貼。\u003c/li>\u003cli>焊接時同時加熱導線與焊盤，再送適量錫。\u003c/li>\u003cli>依原圖與教師指定位置分段固定，不把整條線堆滿焊錫。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>線不浮起，焊點與導線接合。\u003c/li>\u003cli>應隔離的焊盤與鄰線未意外相接。\u003c/li>\u003c/ul>\u003cblockquote>教材的焊點間隔與走線要求屬本練習規格，不宣稱是全部PCB或現行檢定的通用要求。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P39。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p39-img34.jpg","kind":"image","mime":"image/jpeg","size":91808,"alt":"直線焊接：固定、分段、檢查；來源 CH02PPT P39","focus":{"width":1480,"height":555,"label":"依序1→2→3：固定、整平、預先彎線","mode":"work","regions":[[60,20,375,290],[520,20,390,290],[1005,20,390,290]]}}},{"id":"corner-form","title":"轉角焊接：先量、先折、再焊","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：先成形，再焊轉角與固定點\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第4節\u003c/strong>｜用正確的成形順序，減少線段與焊盤受力。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先決定彎折孔位與需要的角度。\u003c/li>\u003cli>在線段尚未焊住時，依實物孔距成形並試放。\u003c/li>\u003cli>固定後焊接轉角與分段焊點，檢查方向與間距。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>轉角清楚、線段平貼。\u003c/li>\u003cli>沒有焊好才硬彎，也沒有用大量錫補救錯誤線形。\u003c/li>\u003c/ul>\u003cblockquote>135°是兩段導線的夾角；圖面觀察與實物折線方式由教師示範確認。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P39～40。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p40-img35.jpg","kind":"image","mime":"image/jpeg","size":150970,"alt":"轉角焊接：先量、先折、再焊；來源 CH02PPT P39～40","focus":{"width":1533,"height":1062,"label":"本步：先成形，再焊轉角與固定點","mode":"work","regions":[[100,18,395,307],[580,18,395,307],[1068,18,395,307],[100,555,395,290],[580,555,395,290]]}}},{"id":"wire-end-errors","title":"常見錯誤：焊後硬折與線端突出","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>觀察：原圖紅圈中的轉角與線端\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本頁觀察區；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第4節\u003c/strong>｜區分導線成形錯誤，避免用錫量掩蓋。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>看紅圈位置，指出轉角與線端的問題。\u003c/li>\u003cli>本練習的焊接面配線先量長、修整及成形，再焊住。\u003c/li>\u003cli>若已焊錯位置，依教師指示除錫重做，勿硬扳導線。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>線端沒有突出到可能碰到別的線。\u003c/li>\u003cli>焊點、線形與定位皆正確。\u003c/li>\u003c/ul>\u003cblockquote>本頁談焊接面配線。穿孔元件或跳線的餘腳，依其插裝與剪腳流程處理。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P41。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p41-img36.jpg","kind":"image","mime":"image/jpeg","size":57978,"alt":"常見錯誤：焊後硬折與線端突出；來源 CH02PPT P41","focus":{"width":1179,"height":645,"label":"觀察：原圖紅圈中的轉角與線端","mode":"inspect","regions":[[145,120,210,210],[640,230,210,210]]}}},{"id":"t-overview","title":"第5節｜T 型接線的做法","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：T型交會處，依1→2→3操作\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第5節\u003c/strong>｜把支線接到主線，形成確實的電氣接合。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先把主線與支線依圖定位，找出交會的焊盤。\u003c/li>\u003cli>修整支線長度，讓接合處平貼、不重疊拱高。\u003c/li>\u003cli>同時加熱交會金屬，再補適量焊錫。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>T 型交會的各方向均依圖相接。\u003c/li>\u003cli>沒有只用一團焊錫包住未潤濕的導線。\u003c/li>\u003c/ul>\u003cp>\u003cem>來源：CH02PPT 原投影片 P42。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p42-img37.jpg","kind":"image","mime":"image/jpeg","size":82633,"alt":"第5節｜T 型接線的做法；來源 CH02PPT P42","focus":{"width":1589,"height":551,"label":"本步：T型交會處，依1→2→3操作","mode":"work","regions":[[95,15,400,310],[590,15,415,310],[1110,15,410,310]]}}},{"id":"t-trim","title":"T 型步驟｜先修線端再接合","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：T型支線線端修整\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第5節\u003c/strong>｜在線端長度正確後才進行接合。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>對照原圖及實物，確認支線終點。\u003c/li>\u003cli>控制剪下線頭，修整後重新試放。\u003c/li>\u003cli>確認位置與平貼程度後才焊接。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>線端接在指定焊盤，未伸出造成意外碰接。\u003c/li>\u003cli>主線沒有被支線頂高。\u003c/li>\u003c/ul>\u003cp>\u003cem>來源：CH02PPT 原投影片 P42。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p42-t-trim.png","kind":"image","mime":"image/png","size":301404,"alt":"T 型步驟｜先修線端再接合；來源 CH02PPT P42","focus":{"width":540,"height":505,"label":"本步：T型支線線端修整","mode":"work","regions":[[5,0,525,325]]}}},{"id":"t-finish","title":"T 型完成｜看接合，不只看錫球","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>觀察：T型交會接合\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本頁觀察區；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第5節\u003c/strong>｜從不同方向檢查交會處。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>冷卻後觀察交會的每一段導線。\u003c/li>\u003cli>比對是否潤濕、錫量是否適當、有無導線鬆動。\u003c/li>\u003cli>依教師指定做斷電導通檢查。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>交會處的預定各端導通。\u003c/li>\u003cli>周圍應隔離區沒有意外連錫。\u003c/li>\u003c/ul>\u003cblockquote>不要用手扳動導線測強度，避免傷到焊盤。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P42。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p42-t-finish.png","kind":"image","mime":"image/png","size":313227,"alt":"T 型完成｜看接合，不只看錫球；來源 CH02PPT P42","focus":{"width":529,"height":505,"label":"觀察：T型交會接合","mode":"inspect","regions":[[15,0,490,325]]}}},{"id":"cross-overview","title":"十字型接線：先完成一個 T 型","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：由T型接成十字型\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第5節\u003c/strong>｜依原圖分次完成十字接合，避免兩條線直接疊高。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先完成主線與一側支線的T型。\u003c/li>\u003cli>修整另一側支線，讓它接到同一交會點。\u003c/li>\u003cli>完成另一側焊接，再檢查四個方向。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>接線順序正確，交會處平整。\u003c/li>\u003cli>需要相接的四個方向確實接合。\u003c/li>\u003c/ul>\u003cblockquote>本頁十字型是電氣相接；若電路需要跨越但不相接，應使用適當絕緣跳線，不能照本頁接成同一點。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P43。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p43-img38.jpg","kind":"image","mime":"image/jpeg","size":68253,"alt":"十字型接線：先完成一個 T 型；來源 CH02PPT P43","focus":{"width":1405,"height":567,"label":"本步：由T型接成十字型","mode":"work","regions":[[55,15,360,275],[495,15,375,275],[960,15,375,275]]}}},{"id":"cross-step","title":"十字接合步驟｜另一側再接入","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：另一側支線接入同一交會點\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第5節\u003c/strong>｜在已完成的T型接合上，加入另一側支線。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先確認已完成的T型位置與錫量。\u003c/li>\u003cli>量取並修整另一側線端，平貼放入。\u003c/li>\u003cli>加熱接合區、送適量錫，凝固後再看四端。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>沒有將兩條完整導線硬疊成交叉。\u003c/li>\u003cli>未因再次加熱而讓已固定導線移位。\u003c/li>\u003c/ul>\u003cp>\u003cem>來源：CH02PPT 原投影片 P43。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p43-cross-trim.png","kind":"image","mime":"image/png","size":281498,"alt":"十字接合步驟｜另一側再接入；來源 CH02PPT P43","focus":{"width":470,"height":515,"label":"本步：另一側支線接入同一交會點","mode":"work","regions":[[25,15,380,280]]}}},{"id":"final-layout","title":"工作四｜完成右側綜合接線","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：右側T型與十字型綜合接線\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第5節\u003c/strong>｜把已學的直線、轉角、T型及十字型整合到原圖配置。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先比對已完成的左、中區，右側依教師指定分段進行。\u003c/li>\u003cli>每次只量取、成形並接合一小段。\u003c/li>\u003cli>一區完成就看位置、錫量與預定接線關係，再做下一區。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>配置與原圖相符，沒有漏線或多接。\u003c/li>\u003cli>線平貼，接合清楚，應隔離區沒有短接。\u003c/li>\u003c/ul>\u003cblockquote>原圖是位置示意，不是電路原理圖，也不是實物焊點品質照片；本板不安排自行通電。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P50。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p50-img50.png","kind":"image","mime":"image/png","size":732512,"alt":"工作四｜完成右側綜合接線；來源 CH02PPT P50","focus":{"width":1442,"height":950,"label":"本步：右側T型與十字型綜合接線","mode":"work","regions":[[937,36,460,797]]}}},{"id":"right-detail","title":"右側局部｜逐個交會點核對","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>本步：右側接線，逐個交會點核對\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本步操作範圍；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第5節\u003c/strong>｜放大看各交會點，避免漏接與誤接。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先指認這一段的起點、轉角與終點。\u003c/li>\u003cli>對照完整圖，確認哪裡要相接、哪裡要保留隔離。\u003c/li>\u003cli>實物與局部圖核對後，回到完整圖看整體。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>能清楚說明每段線的去向。\u003c/li>\u003cli>局部完成後沒有改變原圖配置。\u003c/li>\u003c/ul>\u003cblockquote>本頁改以完整板圖保持定位，僅突出右側接線；畫面放大不增加原圖沒有的細節。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P50。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p50-img50.png","kind":"image","mime":"image/png","size":732512,"alt":"右側局部｜逐個交會點核對；來源 CH02PPT P50","focus":{"width":1442,"height":950,"label":"本步：右側接線，逐個交會點核對","mode":"work","regions":[[937,36,460,797]]}}},{"id":"inspection","title":"第6節｜整板檢查順序","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>觀察：整板外觀與兩面配置\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本頁觀察區；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第6節\u003c/strong>｜先找問題，再決定修正方式。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>位置：由左到右核對單孔、跳線、直線、轉角、T型與十字型。\u003c/li>\u003cli>接合：冷卻後查看導線與焊盤是否潤濕，有無漏焊、連錫與線端突出。\u003c/li>\u003cli>板況：檢查焊盤鬆動、焦黑、線頭與廢錫。\u003c/li>\u003cli>兩面：回看跳線是否平貼，再做教師指定的電氣檢查。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>能指出本板已完成的各種練習。\u003c/li>\u003cli>發現可疑處先記下，不用烙鐵到處重焊。\u003c/li>\u003c/ul>\u003cp>\u003cem>來源：CH02PPT 原投影片 P19～26、P47～50。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p50-img50.png","kind":"image","mime":"image/png","size":732512,"alt":"第6節｜整板檢查順序；來源 CH02PPT P19～26、P47～50","focus":{"width":1442,"height":950,"label":"觀察：整板外觀與兩面配置","mode":"inspect","regions":[[35,25,1370,820]]}}},{"id":"spacing","title":"走線與隔離：依原圖逐段確認","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>觀察：轉角、固定點與隔離\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本頁觀察區；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第6節\u003c/strong>｜檢查轉角、固定點與不應相接的地方。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先比對本次練習板原圖，再看實物的線形與相鄰位置。\u003c/li>\u003cli>找出可能因多餘錫或線端造成的意外連接。\u003c/li>\u003cli>有疑問先請教師確認，勿自行更改原圖走線。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>各段線形與預定連接一致。\u003c/li>\u003cli>應隔離的焊盤／導線保持隔離。\u003c/li>\u003c/ul>\u003cblockquote>圖示間距、角度與固定點是本教材的練習要求；若用於技能檢定，另依指定職類及版本查核。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P19～21、P49～50。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p21-img22.jpg","kind":"image","mime":"image/jpeg","size":66023,"alt":"走線與隔離：依原圖逐段確認；來源 CH02PPT P19～21、P49～50","focus":{"width":1470,"height":489,"label":"觀察：轉角、固定點與隔離","mode":"inspect","regions":[[5,0,460,335],[495,0,460,335],[985,0,460,335]]}}},{"id":"continuity","title":"斷電檢查：該通的通，該隔離的隔離","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>檢查：配線區的導通與隔離\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本頁觀察區；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第6節\u003c/strong>｜用電表輔助找出斷路與意外短接。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>本板不接電源；由教師示範電表檔位、表筆插孔及短接表筆確認方式。\u003c/li>\u003cli>依圖挑選同一段線的兩端，確認預定接合。\u003c/li>\u003cli>再檢查圖中應隔離的相鄰線／焊盤，排除意外短接。\u003c/li>\u003cli>外觀有問題即使有導通聲，也需檢查接合品質。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>能說明這次測的是導線連接，還是兩區隔離。\u003c/li>\u003cli>測點依圖選擇，不隨意把所有相鄰焊盤都當成必須隔離。\u003c/li>\u003c/ul>\u003cblockquote>沒有電路原理圖與電源規格，不進行功能通電測試；本講義也不宣稱導通就代表全部焊接品質合格。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P47～50；P44～45的接合檢查觀念。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p50-img50.png","kind":"image","mime":"image/png","size":732512,"alt":"斷電檢查：該通的通，該隔離的隔離；來源 CH02PPT P47～50；P44～45的接合檢查觀念","focus":{"width":1442,"height":950,"label":"檢查：配線區的導通與隔離","mode":"inspect","regions":[[445,36,952,797]]}}},{"id":"rework","title":"返修：一次只修正一個原因","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>觀察：先找原因，再局部返修\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本頁觀察區；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第6節\u003c/strong>｜把錯誤轉成可以檢查的修正動作。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先指出是位置錯誤、錫量問題、未潤濕或意外短接。\u003c/li>\u003cli>依教師示範除錫、重新定位或補足接合。\u003c/li>\u003cli>每次修正後停下、冷卻，再重做相關外觀及導通檢查。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>修正了原因，而非只讓表面變亮。\u003c/li>\u003cli>修正區與周圍焊盤都完整。\u003c/li>\u003c/ul>\u003cblockquote>銅箔受損或反覆加熱仍無法接合時停止操作，交由教師判斷。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P31～34、P41。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p32-img30.jpg","kind":"image","mime":"image/jpeg","size":61810,"alt":"返修：一次只修正一個原因；來源 CH02PPT P31～34、P41","focus":{"width":1543,"height":491,"label":"觀察：先找原因，再局部返修","mode":"inspect","regions":[[25,20,455,325],[555,20,450,325],[1060,20,450,325]]}}},{"id":"shutdown","title":"收工：斷電、清潔與工具歸位","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>第6節\u003c/strong>｜讓設備、桌面與練習板能安全保存。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>依設備說明保養烙鐵頭並關閉電源，熱端放在架上冷卻。\u003c/li>\u003cli>收集線頭與廢錫，檢查練習板上無散落導電物。\u003c/li>\u003cli>工具歸位，練習板加上識別標籤，最後洗手。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>電源已關閉，熱工具有安全冷卻位置。\u003c/li>\u003cli>作品與工具保存完整，桌面無廢線廢錫。\u003c/li>\u003c/ul>\u003cblockquote>不要徒手碰烙鐵頭確認冷卻，也不要把仍熱的工具直接收進袋內。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P4、P10～14。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>\u003cp>補充依據：\u003ca href=\"https://www.hakko.com/japan/hikaru/pages/story4.html\">HAKKO：接合處加熱、送錫與移開順序\u003c/a>（查核：2026-12-08；連結需網路）\u003c/p>","media":{"file":"ch02-p14-img17.jpg","kind":"image","mime":"image/jpeg","size":68660,"alt":"收工：斷電、清潔與工具歸位；來源 CH02PPT P4、P10～14"}},{"id":"acceptance","title":"六節課完成｜說得出、做得到、查得出","chapter":"② 焊接技巧與規範","notesHtml":"\u003cp>\u003cstrong>檢查：四階段完成配置\u003c/strong>\u003c/p>\u003cp>橘框明亮區為本頁觀察區；其他區域淡化以保留定位。可按「顯示原圖」比對。\u003c/p>\u003cp>\u003cstrong>第6節\u003c/strong>｜用操作能力與作品檢查完成本次練習。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>說明：指出加熱、送錫與移開的順序，說明兩種不良焊點線索。\u003c/li>\u003cli>操作：依教師指定示範一個焊點與一次除錫。\u003c/li>\u003cli>作品：核對四階段配置，完成外觀與指定導通／隔離檢查。\u003c/li>\u003cli>修正：說出自己修過的一個問題與修正方法。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>工具操作與安全習慣正確。\u003c/li>\u003cli>練習板位置、接合與隔離符合本次要求。\u003c/li>\u003cli>能辨識問題並在指導下修正。\u003c/li>\u003c/ul>\u003cblockquote>這是本課程的學習檢查，不等同正式技能檢定或IPC認證。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P47～50。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p50-img50.png","kind":"image","mime":"image/png","size":732512,"alt":"六節課完成｜說得出、做得到、查得出；來源 CH02PPT P47～50","focus":{"width":1442,"height":950,"label":"檢查：四階段完成配置","mode":"inspect","regions":[[35,25,1370,820]]}}},{"id":"dip-intro","title":"延伸｜插件元件與 DIP IC 座","chapter":"③ DIP 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜在基礎焊接後，認識插件元件的安裝與焊接。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>DIP是雙列直插封裝；本單元以原圖IC座為例。\u003c/li>\u003cli>先辨識板上位置、IC座缺口及元件方向。\u003c/li>\u003cli>本練習先焊IC座，冷卻檢查完成後才插入IC。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>方向與教師提供的配置相符。\u003c/li>\u003cli>知道本單元使用另行準備的元件與對應練習板。\u003c/li>\u003c/ul>\u003cblockquote>P47～50的主練習板沒有DIP元件配置；此頁不要求把IC座加進主練習板。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P22～26。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p26-img27.jpg","kind":"image","mime":"image/jpeg","size":85250,"alt":"延伸｜插件元件與 DIP IC 座；來源 CH02PPT P22～26"}},{"id":"dip-orientation","title":"插件安裝｜方向與可讀性","chapter":"③ DIP 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜元件裝入前，先核對種類、數值與方向。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>依教師提供的材料表核對元件。\u003c/li>\u003cli>色環、數值與極性標示朝便於閱讀的方向。\u003c/li>\u003cli>依指定配置安裝，完成一小組就檢查。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>元件沒有裝錯位置或方向。\u003c/li>\u003cli>資料標示可辨識，外形與安裝高度依指定元件確認。\u003c/li>\u003c/ul>\u003cblockquote>不同封裝、功率與元件有不同安裝需求；原P24～25高度敘述不一致，未核對實物前不套用單一高度。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P22～23。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p23-img25.jpg","kind":"image","mime":"image/jpeg","size":106560,"alt":"插件安裝｜方向與可讀性；來源 CH02PPT P22～23"}},{"id":"dip-socket","title":"IC 座｜定位、焊接與冷卻檢查","chapter":"③ DIP 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜先固定方向與平貼程度，再完成各腳接合。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>依教師示範固定IC座，先核對缺口與板面位置。\u003c/li>\u003cli>採指定固定順序焊接，逐步檢查是否傾斜或浮起。\u003c/li>\u003cli>完成各接腳後冷卻，檢查漏焊、連錫及接合。\u003c/li>\u003cli>斷電並確認方向後再插IC，不強壓彎腳。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>IC座平貼、方向正確。\u003c/li>\u003cli>各腳無意外連錫，IC腳位未彎折。\u003c/li>\u003c/ul>\u003cblockquote>此流程是本課IC座練習；不把「所有IC都禁止直接焊接」當作通用製程規則。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P26、P29。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p26-img27.jpg","kind":"image","mime":"image/jpeg","size":85250,"alt":"IC 座｜定位、焊接與冷卻檢查；來源 CH02PPT P26、P29"}},{"id":"dip-check","title":"插件焊點｜沿用基本動作，增加逐腳檢查","chapter":"③ DIP 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜把單點焊接能力用到接腳與焊盤的接合。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>烙鐵同時加熱接腳與焊盤，再送適量焊錫。\u003c/li>\u003cli>先離錫、後離鐵，保持元件固定至凝固。\u003c/li>\u003cli>依元件要求處理餘腳；IC座等接腳不任意剪除。\u003c/li>\u003cli>逐腳核對接合與相鄰腳隔離。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>沒有漏腳、意外連錫或方向錯誤。\u003c/li>\u003cli>剪腳、加熱及檢查符合本次材料要求。\u003c/li>\u003c/ul>\u003cp>\u003cem>來源：CH02PPT 原投影片 P19、P26～29。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p29-img28.jpg","kind":"image","mime":"image/jpeg","size":72841,"alt":"插件焊點｜沿用基本動作，增加逐腳檢查；來源 CH02PPT P19、P26～29"}},{"id":"smd-overview","title":"延伸｜兩端 SMD 元件的六個步驟","chapter":"④ SMD 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜先看完整流程，再逐張放大原圖。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>依教師提供的SMD板、元件封裝及方向標示操作。\u003c/li>\u003cli>一端預上少量錫 → 夾持定位 → 固定一端 → 焊另一端 → 外觀檢查 → 斷電接合檢查。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>理解SMD焊接需要對應焊盤。\u003c/li>\u003cli>知道後面的局部圖仍受原照片細節限制。\u003c/li>\u003c/ul>\u003cblockquote>主練習板P47～50沒有SMD焊盤；SMD需另行準備適用板與材料。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P44。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p44-img39.jpg","kind":"image","mime":"image/jpeg","size":134825,"alt":"延伸｜兩端 SMD 元件的六個步驟；來源 CH02PPT P44"}},{"id":"smd-two-1","title":"兩端 SMD 步驟1｜預上少量錫","chapter":"④ SMD 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜在指定的一端焊盤預上少量錫，為定位固定做準備。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>在指定的一端焊盤預上少量錫，為定位固定做準備。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>不把兩個焊盤連住，也不堆出過高錫球。\u003c/li>\u003c/ul>\u003cblockquote>原照片局部裁切，未增加原始解析度。細部不足時需由教師實物示範。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P44。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p44-smd-two-1.png","kind":"image","mime":"image/png","size":205870,"alt":"兩端 SMD 步驟1｜預上少量錫；來源 CH02PPT P44"}},{"id":"smd-two-2","title":"兩端 SMD 步驟2｜夾持與定位","chapter":"④ SMD 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜以適用鑷子夾持，確認元件種類與方向後對準焊盤。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>以適用鑷子夾持，確認元件種類與方向後對準焊盤。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>夾持穩定，不夾裂本體；有極性元件先核對方向。\u003c/li>\u003c/ul>\u003cblockquote>原照片局部裁切，未增加原始解析度。細部不足時需由教師實物示範。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P44。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p44-smd-two-2.png","kind":"image","mime":"image/png","size":234856,"alt":"兩端 SMD 步驟2｜夾持與定位；來源 CH02PPT P44"}},{"id":"smd-two-3","title":"兩端 SMD 步驟3｜固定第一端","chapter":"④ SMD 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜加熱預上錫端，使元件一端與焊盤接合；保持位置至凝固。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>加熱預上錫端，使元件一端與焊盤接合；保持位置至凝固。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>元件平貼、位置對準，再放開夾持。\u003c/li>\u003c/ul>\u003cblockquote>原照片局部裁切，未增加原始解析度。細部不足時需由教師實物示範。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P44。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p44-smd-two-3.png","kind":"image","mime":"image/png","size":220821,"alt":"兩端 SMD 步驟3｜固定第一端；來源 CH02PPT P44"}},{"id":"smd-two-4","title":"兩端 SMD 步驟4｜焊接另一端","chapter":"④ SMD 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜調整板子到方便的角度，依基本動作完成另一端。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>調整板子到方便的角度，依基本動作完成另一端。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>兩端均接合，沒有只焊住一端。\u003c/li>\u003c/ul>\u003cblockquote>原照片局部裁切，未增加原始解析度。細部不足時需由教師實物示範。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P44。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p44-smd-two-4.png","kind":"image","mime":"image/png","size":207484,"alt":"兩端 SMD 步驟4｜焊接另一端；來源 CH02PPT P44"}},{"id":"smd-two-5","title":"兩端 SMD 步驟5｜冷卻後觀察","chapter":"④ SMD 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜檢查元件位置、兩端潤濕、錫量與周圍隔離。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>檢查元件位置、兩端潤濕、錫量與周圍隔離。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>沒有浮起、偏移、意外連錫或明顯接合不良。\u003c/li>\u003c/ul>\u003cblockquote>原照片局部裁切，未增加原始解析度。細部不足時需由教師實物示範。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P44。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p44-smd-two-5.png","kind":"image","mime":"image/png","size":173961,"alt":"兩端 SMD 步驟5｜冷卻後觀察；來源 CH02PPT P44"}},{"id":"smd-two-6","title":"兩端 SMD 步驟6｜檢查接合","chapter":"④ SMD 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜斷電，依教師指定的接腳與相接焊盤檢查連接。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>斷電，依教師指定的接腳與相接焊盤檢查連接。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>檢查的是接合，不把跨元件的阻值讀值直接當成短路。\u003c/li>\u003c/ul>\u003cblockquote>原圖使用歐姆檔檢查接合；測點與預期值須依板上實際連線判斷。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P44。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p44-smd-two-6.png","kind":"image","mime":"image/png","size":243377,"alt":"兩端 SMD 步驟6｜檢查接合；來源 CH02PPT P44"}},{"id":"smd-three-overview","title":"三腳 SMD｜先定位一腳，再焊其餘腳","chapter":"④ SMD 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜將兩端元件的定位能力延伸到三腳元件。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先依元件資料與板上標記核對方向及接腳。\u003c/li>\u003cli>在指定焊盤上少量錫，夾持定位並固定一腳。\u003c/li>\u003cli>位置正確後完成其餘接腳，再逐腳檢查。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>方向已由資料確認，未憑外形猜接腳。\u003c/li>\u003cli>沒有偏移、漏焊或相鄰腳意外連錫。\u003c/li>\u003c/ul>\u003cblockquote>原圖說將三腳元件寫成「電阻」；本講義依照片及P45標題稱三腳SMD元件，不推定照片中的型號或腳位。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P45。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"ch02-p45-img40.jpg","kind":"image","mime":"image/jpeg","size":150079,"alt":"三腳 SMD｜先定位一腳，再焊其餘腳；來源 CH02PPT P45"}},{"id":"smd-three-position","title":"三腳 SMD 局部｜夾持與第一腳","chapter":"④ SMD 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜看清第一腳接合時的夾持與定位。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先確認元件與板上焊盤的對應。\u003c/li>\u003cli>控制錫量，第一腳固定後觀察是否平貼與對準。\u003c/li>\u003cli>若位置不對，依示範重新定位後才焊其他腳。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>第一腳已固定，元件方向正確。\u003c/li>\u003cli>其餘腳仍對準焊盤。\u003c/li>\u003c/ul>\u003cp>\u003cem>來源：CH02PPT 原投影片 P45。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p45-smd-three-3.png","kind":"image","mime":"image/png","size":273951,"alt":"三腳 SMD 局部｜夾持與第一腳；來源 CH02PPT P45"}},{"id":"smd-three-check","title":"三腳 SMD 局部｜完成後逐腳核對","chapter":"④ SMD 元件焊接｜後續單元","notesHtml":"\u003cp>\u003cstrong>後續單元｜不列六節課\u003c/strong>｜在斷電狀態確認每一腳的預定接合。\u003c/p>\u003ch3>操作／觀察\u003c/h3>\u003col>\u003cli>先做外觀檢查，找出可疑的漏焊與連錫。\u003c/li>\u003cli>依教師指定測點，確認接腳與相接焊盤。\u003c/li>\u003cli>接腳之間的讀值須依元件與電路判斷，不以蜂鳴聲單獨判定全部品質。\u003c/li>\u003c/ol>\u003ch3>檢查標準\u003c/h3>\u003cul>\u003cli>每腳檢查有依據，知道預定應通與應隔離的位置。\u003c/li>\u003cli>遇到不明讀值先查連線，不任意補焊。\u003c/li>\u003c/ul>\u003cblockquote>元件型號、板上連線與預期值尚未提供；本頁不編造量測數值。\u003c/blockquote>\u003cp>\u003cem>來源：CH02PPT 原投影片 P45。文字依本次基礎焊接課程重編；圖片保留來源內容。\u003c/em>\u003c/p>","media":{"file":"focus-p45-smd-three-6.png","kind":"image","mime":"image/png","size":261454,"alt":"三腳 SMD 局部｜完成後逐腳核對；來源 CH02PPT P45"}},{"id":"physical-front","title":"實拍｜零件面：先看固定孔與翻面方向","chapter":"實物對照｜本次練習板","notesHtml":"\u003cp>這是本次使用的電木洞洞板零件面，沒有銅焊盤；跳線從這面插入。\u003c/p>\u003ch3>定位與操作\u003c/h3>\u003col>\u003cli>四角大孔為固定孔，不焊接。\u003c/li>\u003cli>在實物板邊選定同一定位角，翻面後用該角找回對應孔。\u003c/li>\u003cli>正反面照片未放共同方向標記，不以照片相同左右直接配孔。\u003c/li>\u003c/ol>\u003cblockquote>原尺寸4000×3000，可放大拖移。未提供尺規，不能由照片推定孔距或板子尺寸。\u003c/blockquote>\u003cp>來源：使用者提供「電木洞洞板正面.jpg」。照片原檔保留。\u003c/p>","media":{"file":"physical-front.jpg","kind":"image","mime":"image/jpeg","size":1174474,"alt":"實拍｜零件面：先看固定孔與翻面方向；使用者實拍，4000×3000像素"}},{"id":"physical-rear","title":"實拍｜焊接面：A～N列與左右兩組欄號","chapter":"實物對照｜本次練習板","notesHtml":"\u003cp>圓形銅焊盤這面用來焊接。照片可辨識A～N共14列、左右各12欄，合計24欄。\u003c/p>\u003ch3>避免看錯位置\u003c/h3>\u003col>\u003cli>焊接面朝上，以A列在上、N列在下辨識方向。\u003c/li>\u003cli>印字1～12重複兩次，必須說明是左半部或右半部。\u003c/li>\u003cli>本課第七直列，是左半部第一組1～12中的第7直欄。\u003c/li>\u003cli>四角大固定孔不當作焊盤，也不以照片亮度判斷已上錫或焊接品質。\u003c/li>\u003c/ol>\u003cblockquote>這是空板實拍，只用於板型、面別及定位對照；不代表已完成或良好焊點。孔距與外形尺寸仍需實物量測。\u003c/blockquote>\u003cp>來源：使用者提供「電木洞洞板反面.jpg」。照片原檔保留。\u003c/p>","media":{"file":"physical-rear.jpg","kind":"image","mime":"image/jpeg","size":1263222,"alt":"實拍｜焊接面：A～N列與左右兩組欄號；使用者實拍，4000×3000像素"}}]},"teaching":true,"fresh":false}</script>
+<script id="releaseData" type="application/json">{"version":"1.2.0-soldering","deployedAt":"2026-12-08 17:19 Asia/Taipei","source":"Node.js build process UTC clock; compact navigation release","sourceUtc":"2026-12-08T09:19:04.255Z"}</script>
+<script>
+/* Small dependency-free data contract and ZIP STORE encoder. No network dependencies. */
+const TutorialCore = (() => {
+  "use strict";
+  const FORMAT = "yucs-teaching-book";
+  const VERSION = 1;
+  const MAX_BYTES = 350 * 1024 * 1024;
+  const TYPES = Object.freeze({png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",gif:"image/gif",avif:"image/avif",mp4:"video/mp4",webm:"video/webm",ogv:"video/ogg"});
+  function assert(ok, message) { if (!ok) throw new Error(message); }
+  function text(value, max, label) { assert(typeof value === "string" && value.length <= max, label + "格式或長度不符"); return value; }
+  function filename(value) {
+    text(value, 220, "素材檔名");
+    assert(value && value === value.trim() && !/[<>:"/\\|?*\u0000-\u001f\u007f]/.test(value) && !/[. ]$/.test(value) && !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(value), "素材檔名無效：" + value);
+    assert(Object.hasOwn(TYPES, value.split(".").pop().toLowerCase()), "不支援的素材格式：" + value);
+    return value;
+  }
+  function mediaInfo(name) { filename(name); const mime = TYPES[name.split(".").pop().toLowerCase()]; return {kind:mime.startsWith("image/")?"image":"video",mime:mime}; }
+  function validateBook(value) {
+    assert(value && value.format === FORMAT && value.version === VERSION, "不是支援的教材專案，或版本不符");
+    const bookId = text(value.bookId, 100, "教材 ID");
+    assert(/^[a-zA-Z0-9_-]+$/.test(bookId), "教材 ID 無效");
+    const pages = value.pages;
+    assert(Array.isArray(pages) && pages.length >= 1 && pages.length <= 2000, "頁數須介於 1 與 2000");
+    const ids = new Set(), mediaNames = new Map();
+    const cleanPages = pages.map((page, i) => {
+      assert(page && typeof page === "object", "第 " + (i+1) + " 頁格式錯誤");
+      const id = text(page.id, 100, "頁面 ID");
+      assert(/^[a-zA-Z0-9_-]+$/.test(id) && !ids.has(id), "頁面 ID 無效或重複");
+      ids.add(id);
+      let media = null;
+      if (page.media != null) {
+        const file = filename(page.media.file), info = mediaInfo(file);
+        assert(page.media.kind === info.kind, "素材種類與檔名不符：" + file);
+        const key = file.toLowerCase().normalize("NFC");
+        assert(!mediaNames.has(key) || mediaNames.get(key) === file, "素材檔名大小寫或 Unicode 衝突：" + file);
+        mediaNames.set(key, file);
+        const size = page.media.size;
+        assert(size == null || (Number.isSafeInteger(size) && size >= 0 && size <= MAX_BYTES), "素材大小無效");
+        media = {file:file,kind:info.kind,mime:info.mime,alt:text(page.media.alt || "",1000,"替代說明")};
+        if (size != null) media.size = size;
+        if(page.media.focus!=null){
+          const f=page.media.focus;
+          assert(info.kind==="image"&&f&&typeof f==="object","區域標示只適用圖片");
+          assert(Number.isFinite(f.width)&&f.width>0&&f.width<=20000&&Number.isFinite(f.height)&&f.height>0&&f.height<=20000,"區域標示尺寸無效");
+          assert(Array.isArray(f.regions)&&f.regions.length>=1&&f.regions.length<=16,"區域數量無效");
+          const regions=f.regions.map(r=>{
+            assert(Array.isArray(r)&&r.length===4&&r.every(Number.isFinite),"區域座標無效");
+            const[x,y,w,h]=r;
+            assert(x>=0&&y>=0&&w>0&&h>0&&x+w<=f.width&&y+h<=f.height,"區域超出圖片");
+            return [...r];
+          });
+          assert(f.mode==="work"||f.mode==="inspect","區域用途無效");
+          media.focus={width:f.width,height:f.height,label:text(f.label,160,"區域標題"),mode:f.mode,regions};
+        }
+      }
+      return {id:id,title:text(page.title,200,"頁面標題"),chapter:text(page.chapter,100,"章節"),notesHtml:text(page.notesHtml,200000,"說明"),media:media};
+    });
+    const result = {format:FORMAT,version:VERSION,bookId:bookId,title:text(value.title,200,"教材名稱"),subtitle:text(value.subtitle || "",400,"副標題"),pages:cleanPages};
+    if (typeof value.exportedAt === "string") result.exportedAt = text(value.exportedAt,100,"匯出時間");
+    return result;
+  }
+  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]); }
+  function safeJson(value) { return JSON.stringify(value).replace(/</g,"\\u003c").replace(/\u2028/g,"\\u2028").replace(/\u2029/g,"\\u2029"); }
+  function safeLink(value) { return typeof value === "string" && /^(https?:\/\/|mailto:)/i.test(value.trim()) && !/[\u0000-\u0020]/.test(value.trim()); }
+  function sanitizeNotes(html) {
+    const template = document.createElement("template");
+    template.innerHTML = String(html);
+    const allowed = new Set(["P","DIV","BR","H2","H3","STRONG","B","EM","I","UL","OL","LI","BLOCKQUOTE","PRE","CODE","A","SPAN"]);
+    function copy(node) {
+      if (node.nodeType === 3) return document.createTextNode(node.nodeValue);
+      if (node.nodeType !== 1) return document.createDocumentFragment();
+      if (["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","SVG","MATH","IMG","VIDEO","AUDIO","LINK","META","TEMPLATE"].includes(node.tagName)) return document.createDocumentFragment();
+      const out = allowed.has(node.tagName) ? document.createElement(node.tagName.toLowerCase()) : document.createDocumentFragment();
+      if (node.tagName === "A" && safeLink(node.getAttribute("href"))) { out.setAttribute("href",node.getAttribute("href").trim()); out.setAttribute("target","_blank"); out.setAttribute("rel","noopener noreferrer"); }
+      for (const child of node.childNodes) out.appendChild(copy(child));
+      return out;
+    }
+    const target = document.createElement("div");
+    for (const node of template.content.childNodes) target.appendChild(copy(node));
+    return target.innerHTML;
+  }
+  const crcTable = Uint32Array.from({length:256}, (_, n) => { for (let k=0;k<8;k++) n = (n&1) ? 0xedb88320 ^ (n>>>1) : n>>>1; return n>>>0; });
+  function crc32(data) { let crc = 0xffffffff; for (const b of data) crc = crcTable[(crc^b)&255] ^ (crc>>>8); return (crc^0xffffffff)>>>0; }
+  function makeZip(entries) {
+    assert(Array.isArray(entries) && entries.length <= 65535,"ZIP 項目過多");
+    const encoder = new TextEncoder(), parts = [], central = [], seen = new Set();
+    let offset = 0, centralSize = 0;
+    for (const entry of entries) {
+      assert(typeof entry.name === "string" && entry.name && !/[/\\\u0000]/.test(entry.name),"ZIP 僅接受同層檔案");
+      const key = entry.name.toLowerCase().normalize("NFC");
+      assert(!seen.has(key),"ZIP 檔名重複：" + entry.name); seen.add(key);
+      const name = encoder.encode(entry.name), data = typeof entry.data === "string" ? encoder.encode(entry.data) : entry.data;
+      assert(data instanceof Uint8Array && data.length < 0xffffffff,"ZIP 檔案資料無效");
+      const crc = crc32(data), header = new Uint8Array(30), h = new DataView(header.buffer);
+      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);
+      h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+      parts.push(header,name,data);
+      const ch = new Uint8Array(46), c = new DataView(ch.buffer);
+      c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);
+      c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);
+      central.push(ch,name);centralSize += ch.length + name.length;offset += header.length + name.length + data.length;
+      assert(offset <= MAX_BYTES + 10*1024*1024,"ZIP 超過第一版容量限制");
+    }
+    const end = new Uint8Array(22), e = new DataView(end.buffer);
+    e.setUint32(0,0x06054b50,true);e.setUint16(8,entries.length,true);e.setUint16(10,entries.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
+    return [...parts,...central,end];
+  }
+  return Object.freeze({FORMAT,VERSION,MAX_BYTES,TYPES,assert,filename,mediaInfo,validateBook,escapeHtml,safeJson,safeLink,sanitizeNotes,crc32,makeZip});
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = TutorialCore;
+(() => {
+"use strict";
+const C = TutorialCore, $ = id => document.getElementById(id);
+const uid = () => (globalThis.crypto && crypto.randomUUID) ? crypto.randomUUID() : "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+const initial = JSON.parse($("bookData").textContent);
+const release = JSON.parse($("releaseData").textContent);
+let book = cleanBook(initial.book), current = 0, teaching = !!initial.teaching;
+if(initial.fresh)book.bookId=uid();
+let assets = new Map(), urls = new Map(), dirty = false, saveTimer = null, toastTimer = null, mediaAction = "add";
+let zoom = 1, pan = {x:0,y:0}, drag = null, busy = false, generation = 0, draftWarning = false, storageState = "";
+let draftQueue = Promise.resolve();
+const dbPromise = new Promise((resolve,reject) => {
+  if (!globalThis.indexedDB) { reject(new Error("IndexedDB 不可用")); return; }
+  const request = indexedDB.open("yucs-teaching-studio-v1",1);
+  request.onupgradeneeded = () => request.result.createObjectStore("drafts");
+  request.onsuccess = () => resolve(request.result);
+  request.onerror = () => reject(request.error);
+  request.onblocked = () => reject(new Error("草稿資料庫被其他分頁佔用"));
+});
+dbPromise.catch(() => {});
+function cleanBook(value) {
+  const clean = C.validateBook(value);
+  clean.pages.forEach(page => { page.notesHtml = C.sanitizeNotes(page.notesHtml); });
+  return clean;
+}
+function newPage() { return {id:uid(),title:"新教學步驟",chapter:"教學步驟",notesHtml:"<p>在這裡編寫本頁說明。</p>",media:null}; }
+function blankBook() { return {format:C.FORMAT,version:C.VERSION,bookId:uid(),title:"我的教學教材",subtitle:"",pages:[newPage()]}; }
+function page() { return book.pages[current]; }
+function toast(message, timeout=5000) { clearTimeout(toastTimer); $("toast").textContent=message; $("toast").hidden=false; toastTimer=setTimeout(() => {$("toast").hidden=true;},timeout); }
+function report(error) { console.error(error); toast(error.message || String(error),9000); }
+function commitNotes() { page().notesHtml = C.sanitizeNotes($("noteEditor").innerHTML); }
+function status() {
+  $("saveStatus").textContent = busy ? "正在封裝，請稍候…" : (dirty ? "尚未匯出教材" : "已產生教材下載") + (storageState ? " · " + storageState : "");
+  $("saveStatus").classList.toggle("exported",!dirty);
+  $("exportZip").disabled = busy;
+}
+function markChanged() {
+  dirty=true; status(); clearTimeout(saveTimer);
+  saveTimer=setTimeout(() => {commitNotes();saveDraft();},700);
+}
+function requestRead(db,key) {
+  return new Promise((resolve,reject) => {
+    const tx=db.transaction("drafts","readonly"),req=tx.objectStore("drafts").get(key);
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+}
+function saveDraft() {
+  const snapshot=structuredClone(book), entries=[...assets.entries()].filter(([name])=>snapshot.pages.some(p=>p.media && p.media.file===name));
+  const token=generation;
+  draftQueue=draftQueue.catch(()=>{}).then(async()=>{
+    if(token!==generation)return;
+    try {
+      const db=await dbPromise;
+      await new Promise((resolve,reject)=>{
+        const tx=db.transaction("drafts","readwrite"),store=tx.objectStore("drafts");
+        store.put({book:snapshot,assets:entries},"book:"+snapshot.bookId);store.put(snapshot.bookId,"last");
+        tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+      });
+      if(token===generation){storageState="草稿已暫存";status();}
+    }catch(error){
+      if(token===generation){
+        storageState="草稿未保存，請匯出";status();
+        if(!draftWarning){toast("瀏覽器無法保存草稿；請立即匯出完整教材 ZIP 備份。",8000);draftWarning=true;}
+      }
+    }
+  });
+  return draftQueue;
+}
+async function offerDraft() {
+  if(teaching)return;
+  try {
+    const db=await dbPromise,id=await requestRead(db,"last");
+    if(!id)return;
+    const record=await requestRead(db,"book:"+id);
+    if(record && record.book){$("draftBanner").hidden=false;$("draftBanner").dataset.draftId=id;}
+  }catch(_){storageState="草稿儲存不可用";status();}
+}
+function releaseUrls() { for(const value of urls.values()) URL.revokeObjectURL(value); urls.clear(); }
+function assetUrl(media) {
+  if(assets.has(media.file)){if(!urls.has(media.file))urls.set(media.file,URL.createObjectURL(assets.get(media.file)));return urls.get(media.file);}
+  return encodeURIComponent(media.file);
+}
+function renderSidebar() {
+  const fragment=document.createDocumentFragment();
+  book.pages.forEach((p,i)=>{
+    const button=document.createElement("button");button.className="page-item"+(i===current?" active":"");button.type="button";
+    button.setAttribute("aria-current",i===current?"step":"false");button.dataset.index=i;
+    button.innerHTML='<span class="number">'+String(i+1).padStart(2,"0")+'</span><span class="page-info"><span class="page-title">'+C.escapeHtml(p.title||"未命名步驟")+'</span><span class="page-chapter">'+C.escapeHtml(p.chapter)+'</span></span>';
+    fragment.append(button);
+  });
+  $("pageList").replaceChildren(fragment);$("pageTotal").textContent=book.pages.length+" 頁";
+  $("moveUp").disabled=current===0;$("moveDown").disabled=current===book.pages.length-1;$("deletePage").disabled=book.pages.length===1;
+}
+function applyMode() {
+  document.body.classList.toggle("teaching",teaching);
+  $("modeBtn").textContent=teaching?"編輯教材":"開始授課";
+  $("noteEditor").contentEditable=String(!teaching);
+  $("noteEditor").setAttribute("aria-readonly",String(teaching));
+  $("noteEditor").setAttribute("aria-label",teaching?"本頁說明文字":"本頁說明文字，可編輯");
+  if(teaching)$("draftBanner").hidden=true;
+}
+/* Native SVG overlay; original image pixels are unchanged. */
+let stepFocusSvg=null,stepFocusObserver=null,stepFocusVisible=true;
+function clearStepFocus(){
+ if(stepFocusObserver)stepFocusObserver.disconnect();
+ stepFocusObserver=null;stepFocusSvg=null;stepFocusVisible=true;
+ $("focusToggle").hidden=true;
+ $("focusToggle").setAttribute("aria-pressed","false");
+ $("mediaType").classList.remove("focus-current");$("mediaType").parentElement.classList.remove("has-focus");
+}
+function syncStepFocus(){
+ const image=$("mediaViewport").querySelector("img"),svg=stepFocusSvg;
+ if(!image||!svg)return;
+ const rect=image.getBoundingClientRect(),viewport=$("mediaViewport"),base=viewport.getBoundingClientRect();
+ svg.style.width=rect.width+"px";svg.style.height=rect.height+"px";
+ svg.style.left=(rect.left-base.left-viewport.clientLeft)+"px";
+ svg.style.top=(rect.top-base.top-viewport.clientTop)+"px";
+ svg.style.transform="none";
+}
+function mountStepFocus(image,focus){
+ if(!image.isConnected||!focus)return;
+ const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");
+ svg.classList.add("step-focus");
+ svg.setAttribute("viewBox","0 0 "+focus.width+" "+focus.height);
+ svg.setAttribute("aria-hidden","true");
+ const make=(tag,attrs,parent=svg)=>{
+  const el=document.createElementNS(NS,tag);
+  Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));
+  parent.append(el);return el;
+ };
+ const defs=make("defs",{}),mask=make("mask",{id:"step-focus-mask",maskUnits:"userSpaceOnUse",x:0,y:0,width:focus.width,height:focus.height},defs);
+ make("rect",{x:0,y:0,width:focus.width,height:focus.height,fill:"white"},mask);
+ for(const[x,y,width,height]of focus.regions)make("rect",{x,y,width,height,rx:4,fill:"black"},mask);
+ make("rect",{x:0,y:0,width:focus.width,height:focus.height,fill:"#142b39",opacity:.60,mask:"url(#step-focus-mask)"});
+ const stroke=Math.max(3,focus.width/180);
+ for(const[x,y,width,height]of focus.regions){
+  make("rect",{x,y,width,height,rx:4,fill:"none",stroke:"white","stroke-width":stroke*1.8});
+  make("rect",{x,y,width,height,rx:4,fill:"none",stroke:"#ef8b22","stroke-width":stroke});
+ }
+ stepFocusSvg=svg;$("mediaViewport").append(svg);
+ $("focusToggle").hidden=false;$("focusToggle").textContent="顯示原圖";
+ $("mediaType").textContent=focus.label;
+ $("mediaType").classList.add("focus-current");$("mediaType").parentElement.classList.add("has-focus");
+ $("mediaHint").textContent="橘框明亮區＝"+(focus.mode==="inspect"?"觀察區":"本步操作區")+"；放大後可拖移";
+ syncStepFocus();
+ if(globalThis.ResizeObserver){
+  stepFocusObserver=new ResizeObserver(syncStepFocus);
+  stepFocusObserver.observe($("mediaViewport"));stepFocusObserver.observe(image);
+ }
+}
+$("focusToggle").addEventListener("click",()=>{
+ if(!stepFocusSvg)return;
+ stepFocusVisible=!stepFocusVisible;stepFocusSvg.toggleAttribute("hidden",!stepFocusVisible);
+ $("focusToggle").textContent=stepFocusVisible?"顯示原圖":"顯示本步區域";
+ $("focusToggle").setAttribute("aria-pressed",String(!stepFocusVisible));
+});
+
+function render() {
+  const previous=$("mediaViewport").querySelector("video");if(previous)previous.pause();
+  clearStepFocus();
+  const p=page();zoom=1;pan={x:0,y:0};drag=null;
+  $("mediaViewport").classList.remove("zoomed","dragging");
+  $("bookHeading").textContent=book.title;$("bookHeading").title=book.subtitle;
+  $("lessonTitle").textContent=p.title||"未命名步驟";$("chapterLabel").textContent=p.chapter||"教學步驟";
+  $("titleInput").value=p.title;$("chapterInput").value=p.chapter;
+  $("noteEditor").innerHTML=p.notesHtml;
+  const count=String(current+1).padStart(2,"0")+" / "+String(book.pages.length).padStart(2,"0");
+  $("pageNumber").textContent=count;$("navCount").textContent=count;
+  $("prevPage").disabled=current===0;$("nextPage").disabled=current===book.pages.length-1;
+  $("mediaName").textContent=p.media?p.media.file:"";
+  $("mediaType").textContent=p.media?(p.media.kind==="video"?"影片示範":"圖片示範"):"教學畫面";
+  $("imageTools").hidden=!p.media || p.media.kind!=="image";
+  $("videoSpeedLabel").hidden=!p.media || p.media.kind!=="video";$("videoSpeed").value="1";
+  $("notes").scrollTop=0;
+  $("replaceMedia").disabled=false;$("removeMedia").disabled=!p.media;
+  $("mediaHint").textContent=p.media?(p.media.kind==="image"?"放大後可拖移圖片":"影片可調整速度；換頁時暫停"):"可加入圖片、影片，或保留文字頁";
+  if(p.media){
+    const element=document.createElement(p.media.kind==="video"?"video":"img");element.src=assetUrl(p.media);
+    if(p.media.kind==="video"){element.controls=true;element.preload="metadata";element.playsInline=true;}
+    else{element.alt=p.media.alt||p.title;element.draggable=false;if(p.media.focus)element.addEventListener("load",()=>{if(page().id===p.id)mountStepFocus(element,p.media.focus);},{once:true});}
+    element.addEventListener("error",()=>{
+      if(page().id!==p.id)return;
+      const warning=document.createElement("div");warning.className="media-error";warning.setAttribute("role","alert");
+      warning.textContent=p.media.kind==="video"?"影片無法載入或解碼："+p.media.file+"。請確認素材在同一資料夾，並使用可播放的 MP4（H.264／AAC）或 WebM。":"找不到或無法顯示圖片："+p.media.file+"。請確認素材在同一資料夾，或切換編輯模式補齊素材。";
+      $("mediaViewport").replaceChildren(warning);
+    });
+    $("mediaViewport").replaceChildren(element);
+  }else{
+    const div=document.createElement("div");div.className="empty-media";
+    div.innerHTML='<span class="empty-symbol" aria-hidden="true">▧</span><h2>'+C.escapeHtml(book.pages.length===1?"從一張圖片開始":"本頁以文字說明")+'</h2><p>加入圖片或影片，再於右側編寫說明。<br>完成後匯出教材，整個資料夾就能帶走。</p><button class="primary author-only" data-empty-add>選擇圖片／影片</button>';
+    $("mediaViewport").replaceChildren(div);
+  }
+  $("zoomValue").textContent="100%";
+  $("exportTime").textContent=book.exportedAt?"教材匯出時間（製作端）："+book.exportedAt:"";
+  document.title=(current+1)+"｜"+p.title+"｜"+book.title;
+  renderSidebar();applyMode();status();
+}
+function goTo(index) {
+  if(index<0 || index>=book.pages.length)return;
+  commitNotes();current=index;render();
+  if(matchMedia("(max-width:760px)").matches){document.body.classList.add("menu-hidden");$("toggleMenu").setAttribute("aria-expanded","false");}
+}
+function replaceBook(next,nextAssets=new Map()) {
+  clearTimeout(saveTimer);generation++;releaseUrls();book=cleanBook(next);assets=nextAssets;current=0;storageState="";dirty=true;$("draftBanner").hidden=true;render();saveDraft();
+}
+function download(name,data,type) {
+  const url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:type}));
+  const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function safeTitle() { return (book.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g,"_").replace(/[. ]+$/g,"").slice(0,70)||"教學教材"); }
+function selectMedia(action) { mediaAction=action;$("mediaFiles").multiple=action!=="replace";$("mediaFiles").click(); }
+function uniqueName(name,used) {
+  C.filename(name);let result=name,number=2;const dot=name.lastIndexOf(".");
+  while(used.has(result.toLowerCase().normalize("NFC"))){result=name.slice(0,dot)+"-"+String(number++)+name.slice(dot);}
+  C.filename(result);used.add(result.toLowerCase().normalize("NFC"));return result;
+}
+async function receiveMedia(files) {
+  if(!files.length)return;
+  commitNotes();
+  const selection=[...files].sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant",{numeric:true,sensitivity:"base"}));
+  selection.forEach(f=>{C.filename(f.name);C.assert(f.size>0 && f.size<=C.MAX_BYTES,"素材為空或超過 350 MiB："+f.name);});
+  const total=selection.reduce((n,f)=>n+f.size,0);C.assert(total<=C.MAX_BYTES,"本次素材總量超過 350 MiB");
+  if(mediaAction==="relink"){
+    const pending=new Map(),usedNames=new Set();
+    for(const f of selection){
+      C.assert(!usedNames.has(f.name),"選取的素材有同名檔案："+f.name);usedNames.add(f.name);
+      const refs=book.pages.filter(p=>p.media && p.media.file===f.name);if(!refs.length)continue;
+      C.assert(refs.every(p=>p.media.size==null || p.media.size===f.size),"素材大小與專案紀錄不同："+f.name+"；若要更換內容，請使用「更換素材」。");
+      pending.set(f.name,f);
+    }
+    C.assert(pending.size>0,"選取的檔名與本教材沒有相符素材");
+    for(const [name,file] of pending){assets.set(name,file);if(urls.has(name)){URL.revokeObjectURL(urls.get(name));urls.delete(name);}}
+    render();markChanged();toast("已補齊 "+pending.size+" 個素材。");
+    return;
+  }
+  const used=new Set([...book.pages.filter(p=>p.media).map(p=>p.media.file.toLowerCase().normalize("NFC")),...assets.keys()].map(n=>n.toLowerCase().normalize("NFC")));
+  if(mediaAction==="replace"){
+    C.assert(selection.length===1,"更換素材時請選一個檔案");
+    const f=selection[0],name=uniqueName(f.name,used),info=C.mediaInfo(name);
+    assets.set(name,f);page().media={file:name,kind:info.kind,mime:info.mime,size:f.size,alt:page().title};
+  }else{
+    C.assert(book.pages.length+selection.length<=2000,"頁數超過 2000 頁");
+    const empty=book.pages.length===1 && !page().media && page().title==="新教學步驟";
+    const start=empty?0:book.pages.length;
+    const incoming=selection.map(f=>{
+      const name=uniqueName(f.name,used),info=C.mediaInfo(name);assets.set(name,f);
+      return {id:uid(),title:f.name.replace(/\.[^.]+$/,""),chapter:"教學步驟",notesHtml:"<p>在這裡編寫本頁說明。</p>",media:{file:name,kind:info.kind,mime:info.mime,size:f.size,alt:f.name.replace(/\.[^.]+$/,"")}};
+    });
+    if(empty){incoming[0].id=page().id;incoming[0].notesHtml=page().notesHtml;incoming[0].chapter=page().chapter;book.pages=incoming;}else book.pages.push(...incoming);
+    current=start;
+  }
+  render();markChanged();toast("已加入素材。請編寫說明，並匯出完整教材 ZIP。");
+}
+async function readJson(file) { C.assert(file && file.size<=20*1024*1024,"JSON 檔案超過 20 MiB");return JSON.parse(await file.text()); }
+function confirmReplace() { return confirm("將取代目前開啟的教材。若尚未備份，請取消並先匯出完整教材 ZIP。確定繼續？"); }
+async function importProject(file) {
+  const next=cleanBook(await readJson(file));if(!confirmReplace())return;
+  const retained=new Map((next.bookId===book.bookId?[...assets]:[]).filter(([name,blob])=>next.pages.some(p=>p.media && p.media.file===name && (p.media.size==null||p.media.size===blob.size))));
+  replaceBook(next,retained);toast("已開啟教材專案。JSON 不包含媒體；請使用「補齊素材」選取原始圖片／影片。",8000);
+}
+async function importNotes(file) {
+  const data=await readJson(file), updates=[];
+  if(data.format==="yucs-tutorial-notes" && data.version===1){
+    C.assert(Array.isArray(data.lessons) && data.lessons.length===book.pages.length,"舊版說明頁數不符");
+    const ids=new Set();
+    for(const row of data.lessons){
+      C.assert(row && typeof row.id==="string" && !ids.has(row.id),"舊版頁面 ID 無效或重複");ids.add(row.id);
+      const target=book.pages.find(p=>p.id===row.id);
+      C.assert(target && target.media && target.media.file===row.image,"舊版說明與本教材的頁面或圖片不符");
+      for(const f of ["title","chapter","summary","keyPoint"])C.assert(typeof row[f]==="string"&&row[f].length<=200000,"舊版說明欄位無效："+f);
+      C.assert(row.title.length<=200 && row.chapter.length<=100,"舊版標題或章節過長");
+      C.assert(row.prompt==null||typeof row.prompt==="string"&&row.prompt.length<=200000,"舊版對話格式錯誤");
+      C.assert(row.answer==null||typeof row.answer==="string"&&row.answer.length<=200000,"舊版回覆格式錯誤");
+      let html="<p>"+C.escapeHtml(row.summary)+"</p><blockquote><strong>這一步要注意：</strong>"+C.escapeHtml(row.keyPoint)+"</blockquote>";
+      if(row.prompt)html+="<h3>你對 AI 說</h3><pre>"+C.escapeHtml(row.prompt)+"</pre><h3>AI 回覆重點</h3><p>"+C.escapeHtml(row.answer||"")+"</p>";
+      C.assert(html.length<=200000,"轉換後說明過長");
+      updates.push({target:target,title:row.title,chapter:row.chapter,notesHtml:html});
+    }
+  }else{
+    C.assert(data.format==="yucs-teaching-notes"&&data.version===1&&data.bookId===book.bookId,"說明格式、版本或教材識別碼不符");
+    C.assert(Array.isArray(data.pages)&&data.pages.length===book.pages.length,"說明頁數與教材不符");const ids=new Set();
+    for(const row of data.pages){
+      C.assert(row&&typeof row.id==="string"&&!ids.has(row.id),"頁面 ID 無效或重複");ids.add(row.id);
+      const target=book.pages.find(p=>p.id===row.id);C.assert(target,"說明包含不屬於本教材的頁面");
+      C.assert(typeof row.title==="string"&&row.title.length<=200&&typeof row.chapter==="string"&&row.chapter.length<=100&&typeof row.notesHtml==="string"&&row.notesHtml.length<=200000,"說明欄位格式或長度不符");
+      updates.push({target:target,title:row.title,chapter:row.chapter,notesHtml:C.sanitizeNotes(row.notesHtml)});
+    }
+  }
+  if(!confirm("將取代 "+updates.length+" 頁文字說明。若需保留現有版本，請先取消並匯出說明。確定匯入？"))return;
+  for(const update of updates)Object.assign(update.target,{title:update.title,chapter:update.chapter,notesHtml:update.notesHtml});
+  render();markChanged();toast("說明已匯入，請匯出教材保存。");
+}
+function standalone(snapshot) {
+  const copy=document.documentElement.cloneNode(true);
+   copy.querySelectorAll("[data-web-release-links]").forEach(node=>node.remove());
+  for(const node of copy.querySelectorAll("[inert]"))node.removeAttribute("inert");
+  copy.querySelector("#divider").setAttribute("aria-valuenow","65");
+  copy.querySelector("#bookData").textContent=C.safeJson({book:snapshot,teaching:true});
+  copy.querySelector("#releaseData").textContent=C.safeJson(release);
+  copy.querySelector("body").className="teaching";
+  copy.style.removeProperty("--topbar-height");copy.querySelector("#toggleMenu").setAttribute("aria-expanded","true");
+  copy.querySelector("#pageList").replaceChildren();copy.querySelector("#mediaViewport").replaceChildren();copy.querySelector("#noteEditor").replaceChildren();
+  for(const id of ["titleInput","chapterInput","bookTitleInput","bookSubtitleInput"]){copy.querySelector("#"+id).setAttribute("value","");}
+  copy.querySelector("#draftBanner").hidden=true;copy.querySelector("#draftBanner").removeAttribute("data-draft-id");
+  copy.querySelector("#toast").hidden=true;copy.querySelector("#toast").textContent="";
+  copy.querySelector("#settingsDialog").removeAttribute("open");copy.querySelector("#exportZip").removeAttribute("disabled");
+  copy.querySelector("#saveStatus").textContent="";copy.querySelector("#mediaName").textContent="";
+  copy.querySelector("#focusToggle").hidden=true;copy.querySelector("#focusToggle").setAttribute("aria-pressed","false");copy.querySelector("#focusToggle").textContent="顯示原圖";
+  copy.querySelector("#bookHeading").textContent=snapshot.title;copy.querySelector("title").textContent=snapshot.title;
+  copy.querySelector("#lesson").style.removeProperty("--media-share");
+  return "<!doctype html>\n"+copy.outerHTML;
+}
+async function exportZip() {
+  if(busy)return;
+  commitNotes();const snapshot=cleanBook(structuredClone(book));
+  const names=[...new Set(snapshot.pages.filter(p=>p.media).map(p=>p.media.file))];
+  const missing=names.filter(name=>!assets.has(name));
+  C.assert(!missing.length,"尚缺 "+missing.length+" 個可封裝素材："+missing.slice(0,5).join("、")+"。請按「補齊素材」選取對應檔案，再匯出。");
+  C.assert(names.reduce((n,name)=>n+assets.get(name).size,0)<=C.MAX_BYTES,"素材總量超過 350 MiB；請將教材拆成數份");
+  busy=true;status();
+  for(const node of document.querySelectorAll('.workspace,.authorbar,.topbar,.bottomnav'))node.inert=true;
+  const exportButton=$("exportZip");
+  try {
+    const now=new Date();
+    snapshot.exportedAt=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).format(now)+" Asia/Taipei";
+    const entries=[
+      {name:"index.html",data:standalone(snapshot)},
+      {name:"教材專案.json",data:JSON.stringify(snapshot,null,2)},
+      {name:"使用說明.txt",data:"yucs 教學 HTML 教材\n\n1. 請先解壓縮整個 ZIP。\n2. 雙擊 index.html 開啟教材，不需要網路。\n3. 請整個資料夾一起移動，不要單獨搬走 HTML。\n4. 點「編輯教材」可以修改；修改後請重新匯出完整教材 ZIP。\n5. 教材專案.json 保留頁面與說明，不包含圖片／影片。\n6. 重新開啟後若需再封裝，請按「補齊素材」並選取本資料夾的媒體。\n7. 草稿是瀏覽器暫存，不能代替匯出備份。\n8. 程式部署時間來自建置紀錄；教材匯出時間取自製作端裝置，只表示本次匯出。\n"}
+    ];
+    for(const name of names)entries.push({name:name,data:new Uint8Array(await assets.get(name).arrayBuffer())});
+    download(safeTitle()+".zip",new Blob(C.makeZip(entries),{type:"application/zip"}));
+    dirty=false;toast("已產生完整教材 ZIP 下載。請確認檔案已下載，解壓縮後開啟 index.html。",9000);
+  }finally{busy=false;for(const node of document.querySelectorAll('.workspace,.authorbar,.topbar,.bottomnav'))node.inert=false;status();exportButton.disabled=false;}
+}
+function action(fn) { return async event => {try{await fn(event);}catch(error){report(error);}}; }
+$("modeBtn").addEventListener("click",()=>{commitNotes();teaching=!teaching;applyMode();if(!teaching){offerDraft();toast("編輯模式已開啟。完成修改後，請匯出完整教材 ZIP。");}});
+$("fullBtn").addEventListener("click",action(async()=>{
+  if(document.fullscreenElement){await document.exitFullscreen();return;}
+  if(!document.documentElement.requestFullscreen){toast("此瀏覽器不支援全螢幕，請使用瀏覽器的全螢幕功能。");return;}
+  await document.documentElement.requestFullscreen();
+}));
+$("pageList").addEventListener("click",event=>{const button=event.target.closest("[data-index]");if(button)goTo(Number(button.dataset.index));});
+$("prevPage").addEventListener("click",()=>goTo(current-1));$("nextPage").addEventListener("click",()=>goTo(current+1));
+$("toggleMenu").addEventListener("click",()=>{document.body.classList.toggle("menu-hidden");$("toggleMenu").setAttribute("aria-expanded",String(!document.body.classList.contains("menu-hidden")));});
+$("newBook").addEventListener("click",()=>{if(!confirmReplace())return;teaching=false;replaceBook(blankBook());toast("已建立新教材。");});
+$("openProject").addEventListener("click",()=>$("projectFile").click());
+$("projectFile").addEventListener("change",action(async event=>{try{if(event.target.files[0])await importProject(event.target.files[0]);}finally{event.target.value="";}}));
+$("importNotes").addEventListener("click",()=>$("notesFile").click());
+$("notesFile").addEventListener("change",action(async event=>{try{if(event.target.files[0])await importNotes(event.target.files[0]);}finally{event.target.value="";}}));
+$("exportNotes").addEventListener("click",action(()=>{
+  commitNotes();const data={format:"yucs-teaching-notes",version:1,bookId:book.bookId,pages:book.pages.map(p=>({id:p.id,title:p.title,chapter:p.chapter,notesHtml:p.notesHtml}))};
+  download(safeTitle()+"-說明.json",JSON.stringify(data,null,2),"application/json;charset=utf-8");toast("已產生說明 JSON 下載；此檔不包含媒體。");
+}));
+$("exportProject").addEventListener("click",action(()=>{commitNotes();download(safeTitle()+"-專案.json",JSON.stringify(cleanBook(book),null,2),"application/json;charset=utf-8");toast("已產生專案 JSON 下載。圖片／影片須另外保留，完整備份請匯出教材 ZIP。",7000);}));
+$("exportZip").addEventListener("click",action(exportZip));
+$("addMedia").addEventListener("click",()=>selectMedia("add"));
+$("relinkMedia").addEventListener("click",()=>selectMedia("relink"));
+$("replaceMedia").addEventListener("click",()=>selectMedia("replace"));
+$("mediaViewport").addEventListener("click",event=>{if(event.target.closest("[data-empty-add]"))selectMedia("add");});
+$("removeMedia").addEventListener("click",()=>{commitNotes();page().media=null;render();markChanged();});
+$("mediaFiles").addEventListener("change",action(async event=>{try{await receiveMedia(event.target.files);}finally{event.target.value="";}}));
+$("addPage").addEventListener("click",action(()=>{
+  C.assert(book.pages.length<2000,"頁數已達 2000 頁上限");commitNotes();book.pages.splice(current+1,0,newPage());current++;render();markChanged();
+}));
+$("duplicatePage").addEventListener("click",action(()=>{
+  C.assert(book.pages.length<2000,"頁數已達 2000 頁上限");commitNotes();const copy=structuredClone(page());copy.id=uid();copy.title=(copy.title+"（副本）").slice(0,200);book.pages.splice(current+1,0,copy);current++;render();markChanged();
+}));
+$("deletePage").addEventListener("click",()=>{
+  if(book.pages.length===1 || !confirm("刪除「"+page().title+"」這一頁？原始素材檔不會被刪除。若需保留此頁，請先匯出備份。"))return;
+  book.pages.splice(current,1);current=Math.min(current,book.pages.length-1);render();markChanged();
+});
+function movePage(offset) {
+  const dest=current+offset;if(dest<0||dest>=book.pages.length)return;commitNotes();
+  const p=book.pages.splice(current,1)[0];book.pages.splice(dest,0,p);current=dest;render();markChanged();
+}
+$("moveUp").addEventListener("click",()=>movePage(-1));$("moveDown").addEventListener("click",()=>movePage(1));
+$("titleInput").addEventListener("input",event=>{page().title=event.target.value;$("lessonTitle").textContent=page().title;renderSidebar();markChanged();});
+$("chapterInput").addEventListener("input",event=>{page().chapter=event.target.value;$("chapterLabel").textContent=page().chapter;renderSidebar();markChanged();});
+$("noteEditor").addEventListener("input",()=>{commitNotes();markChanged();});
+$("noteEditor").addEventListener("paste",event=>{
+  if(teaching)return;event.preventDefault();
+  const html=event.clipboardData.getData("text/html"),plain=event.clipboardData.getData("text/plain");
+  if(html)document.execCommand("insertHTML",false,C.sanitizeNotes(html));else document.execCommand("insertText",false,plain);
+  commitNotes();markChanged();
+});
+$("noteEditor").addEventListener("drop",event=>{event.preventDefault();toast("請使用貼上文字，或用「加入圖片／影片」匯入素材。");});
+$("formatbar").addEventListener("mousedown",event=>{if(event.target.closest("button"))event.preventDefault();});
+$("formatbar").addEventListener("click",event=>{
+  const button=event.target.closest("button");if(!button || button.id==="insertLink")return;
+  $("noteEditor").focus();
+  if(button.dataset.command)document.execCommand(button.dataset.command,false,null);
+  if(button.dataset.block)document.execCommand("formatBlock",false,button.dataset.block);
+  commitNotes();markChanged();
+});
+$("insertLink").addEventListener("click",()=>{
+  const selection=getSelection();if(!selection || selection.isCollapsed || !$("noteEditor").contains(selection.anchorNode)){toast("請先在說明區選取要加上連結的文字。");return;}
+  const range=selection.getRangeAt(0).cloneRange(),url=prompt("輸入 https://、http:// 或 mailto: 開頭的連結");if(url===null)return;
+  if(!C.safeLink(url)){toast("連結格式不符，請使用完整的 https://、http:// 或 mailto: 位址。");return;}
+  $("noteEditor").focus();selection.removeAllRanges();selection.addRange(range);document.execCommand("createLink",false,url.trim());commitNotes();markChanged();
+});
+$("bookSettings").addEventListener("click",()=>{$("bookTitleInput").value=book.title;$("bookSubtitleInput").value=book.subtitle;$("settingsDialog").showModal();});
+$("closeSettings").addEventListener("click",()=>$("settingsDialog").close());
+$("settingsForm").addEventListener("submit",event=>{
+  event.preventDefault();const title=$("bookTitleInput").value.trim();if(!title)return;
+  book.title=title;book.subtitle=$("bookSubtitleInput").value.trim();$("bookHeading").textContent=title;$("settingsDialog").close();markChanged();
+});
+$("dismissDraft").addEventListener("click",()=>{$("draftBanner").hidden=true;});
+$("restoreDraft").addEventListener("click",action(async()=>{
+  if(!confirmReplace())return;const record=await requestRead(await dbPromise,"book:"+$("draftBanner").dataset.draftId);
+  C.assert(record,"找不到草稿");const next=cleanBook(record.book);
+  const recovered=new Map((record.assets||[]).filter(([name,value])=>value instanceof Blob&&next.pages.some(p=>p.media&&p.media.file===name)));
+  teaching=false;replaceBook(next,recovered);toast("已恢復草稿與可用素材。請匯出完整教材 ZIP 保存。");
+}));
+function updateZoom() {
+  const image=$("mediaViewport").querySelector("img");if(!image)return;
+  if(zoom===1)pan={x:0,y:0};
+  const maxX=image.clientWidth*(zoom-1)/2,maxY=image.clientHeight*(zoom-1)/2;
+  pan.x=Math.min(maxX,Math.max(-maxX,pan.x));pan.y=Math.min(maxY,Math.max(-maxY,pan.y));
+  image.style.transform="translate("+pan.x+"px,"+pan.y+"px) scale("+zoom+")";$("zoomValue").textContent=Math.round(zoom*100)+"%";
+  $("mediaViewport").classList.toggle("zoomed",zoom>1);syncStepFocus();
+}
+$("videoSpeed").addEventListener("change",event=>{const video=$("mediaViewport").querySelector("video");if(video)video.playbackRate=Number(event.target.value);});
+$("zoomIn").addEventListener("click",()=>{zoom=Math.min(5,zoom+.5);updateZoom();});
+$("zoomOut").addEventListener("click",()=>{zoom=Math.max(1,zoom-.5);updateZoom();});
+$("zoomReset").addEventListener("click",()=>{zoom=1;updateZoom();});
+$("mediaViewport").addEventListener("pointerdown",event=>{
+  if(zoom===1 || !$("mediaViewport").querySelector("img"))return;
+  drag={x:event.clientX,y:event.clientY,px:pan.x,py:pan.y};$("mediaViewport").setPointerCapture(event.pointerId);$("mediaViewport").classList.add("dragging");
+});
+$("mediaViewport").addEventListener("pointermove",event=>{if(!drag)return;pan={x:drag.px+event.clientX-drag.x,y:drag.py+event.clientY-drag.y};updateZoom();});
+function endDrag(){drag=null;$("mediaViewport").classList.remove("dragging");}
+$("mediaViewport").addEventListener("pointerup",endDrag);$("mediaViewport").addEventListener("pointercancel",endDrag);
+let resizing=false;
+function setShare(value){const n=Math.max(35,Math.min(80,value));$("lesson").style.setProperty("--media-share",n+"%");$("divider").setAttribute("aria-valuenow",String(Math.round(n)));}
+$("divider").addEventListener("pointerdown",event=>{resizing=true;$("divider").setPointerCapture(event.pointerId);});
+$("divider").addEventListener("pointermove",event=>{if(!resizing)return;const rect=$("lesson").getBoundingClientRect();setShare((event.clientX-rect.left)/rect.width*100);});
+$("divider").addEventListener("pointerup",()=>{resizing=false;});$("divider").addEventListener("pointercancel",()=>{resizing=false;});
+$("divider").addEventListener("keydown",event=>{
+  if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();event.stopPropagation();setShare(Number($("divider").getAttribute("aria-valuenow"))+(event.key==="ArrowRight"?2:-2));}
+});
+window.addEventListener("keydown",event=>{
+  if(busy||event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||$("settingsDialog").open||event.target.closest("input,textarea,select,button,a,video,[contenteditable=true]"))return;
+  if(["ArrowRight","PageDown","ArrowLeft","PageUp","Home","End"," "].includes(event.key))event.preventDefault();
+  if(event.key==="ArrowRight"||event.key==="PageDown"||event.key===" ")goTo(current+1);
+  if(event.key==="ArrowLeft"||event.key==="PageUp")goTo(current-1);
+  if(event.key==="Home")goTo(0);if(event.key==="End")goTo(book.pages.length-1);
+});
+window.addEventListener("beforeunload",event=>{if(dirty){event.preventDefault();event.returnValue="";}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden" && dirty){commitNotes();saveDraft();}});
+if(matchMedia("(max-width:760px)").matches){document.body.classList.add("menu-hidden");$("toggleMenu").setAttribute("aria-expanded","false");}
+const syncTopbarHeight=()=>document.documentElement.style.setProperty("--topbar-height",document.querySelector(".topbar").getBoundingClientRect().height+"px");
+if(globalThis.ResizeObserver)new ResizeObserver(syncTopbarHeight).observe(document.querySelector(".topbar"));
+syncTopbarHeight();
+dirty=!initial.teaching;
+render();offerDraft();
+})();
+</script>
+</body>
+</html>

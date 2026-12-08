@@ -1,0 +1,64 @@
+name: Publish basic soldering site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Build static pages and stamp release time
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          from shutil import copytree
+          import json
+          import os
+
+          built_at = datetime.now(timezone(timedelta(hours=8)))
+          display = "未部署" if os.environ.get("PAGES_PREVIEW") == "1" else built_at.strftime("%Y-%m-%d %H:%M Asia/Taipei")
+          copytree("site", "_site")
+          for page in Path("_site").rglob("*.html"):
+              html = page.read_text(encoding="utf-8")
+              for marker, value in {
+                  "__PAGES_BUILD_TIME__": display,
+                  "__PAGES_BUILD_DATETIME__": built_at.isoformat(timespec="seconds"),
+                  "__PAGES_BUILD_YEAR__": str(built_at.year),
+              }.items():
+                  if html.count(marker) != 1:
+                      raise SystemExit(f"{page}: expected exactly one {marker}")
+                  html = html.replace(marker, value)
+              page.write_text(html, encoding="utf-8")
+          Path("_site/deployment.json").write_text(json.dumps({
+              "deployedAt": display,
+              "deployedAtIso": built_at.isoformat(timespec="seconds"),
+              "sourceCommit": os.environ.get("GITHUB_SHA", "local-preview"),
+              "actionsRunId": os.environ.get("GITHUB_RUN_ID", "local-preview"),
+              "courseVersion": "1.2.1",
+          }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Pages build time: {display}")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v5
+        id: deployment
