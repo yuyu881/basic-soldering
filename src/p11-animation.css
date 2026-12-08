@@ -1,0 +1,46 @@
+.media-viewport.has-soldering{display:block;overflow:auto;background:#fafaf5;border-color:#d4dcd1}
+.p11-lesson{display:flex;flex-direction:column;min-width:0;min-height:540px;height:100%;padding:16px 18px 12px;text-align:left;color:#243e38;isolation:isolate}
+.p11-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.p11-eyebrow{display:block;color:#85502f;font-size:10px;font-weight:700;letter-spacing:1.8px;margin-bottom:5px}
+.p11-heading h2{font-size:clamp(18px,1.8vw,24px);line-height:1.35;letter-spacing:.02em;margin:0;font-weight:750}
+.p11-lesson button,.p11-lesson select{font:inherit;font-size:12px;line-height:1.4;min-height:34px;border:1px solid #ccd6cc;border-radius:6px;background:#fff;color:#31594d;padding:6px 10px}
+.p11-lesson button:hover:not(:disabled){background:#eaf0e7}.p11-lesson button[aria-pressed=true]{background:#315f51;color:white;border-color:#315f51}
+.p11-lesson button:focus-visible,.p11-lesson select:focus-visible,.p11-lesson input:focus-visible{outline:3px solid #b77532;outline-offset:3px}
+.p11-scenarios{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.p11-scenario-label{font-size:11px;color:#66756a;margin-right:4px}
+.p11-scene{position:relative;flex:1;min-height:245px;margin:7px 0 10px;border-bottom:1px solid #dce3d5;background:radial-gradient(ellipse at 48% 78%,#e5eadc 0,transparent 65%)}
+.p11-diagram{display:block;width:100%;height:100%;min-height:245px;position:absolute;inset:0;overflow:visible}
+.p11-diagram text{font-family:"Microsoft JhengHei",sans-serif;fill:#52655c;font-size:20px;font-weight:600}
+.p11-diagram .p11-contact-label{fill:#8d4f25;font-size:19px}
+.p11-diagram .p11-small-label{font-size:16px;fill:#687b6c;font-weight:400}
+.p11-topview{position:absolute;right:0;top:8px;width:112px;padding:7px 5px 3px;border:1px solid #d5dece;background:#fafbf6ed;border-radius:9px;text-align:center}
+.p11-topview span{font-size:11px;line-height:1.4;display:block;color:#526a5b}
+.p11-topview svg{display:block;width:100%;height:auto}
+.p11-wet-note{font-size:10px!important;color:#856344!important}
+.p11-status{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;border-left:3px solid #9daa8b;background:#edf1e8;border-radius:0 7px 7px 0;padding:11px 12px;min-height:86px}
+.p11-status[data-tone=observe]{border-color:#bf7a31;background:#fbefd9}
+.p11-status[data-tone=ready]{border-color:#3c7961;background:#e3f0e7}
+.p11-stage-number{font-family:Consolas,monospace;font-size:23px;color:#6b7d64;line-height:1.2}
+.p11-phase-title{margin:0 0 4px;font-size:14px;font-weight:750;line-height:1.5}
+.p11-phase-detail{margin:0;font-size:12px;line-height:1.7;color:#53665b}
+.p11-timer{font-family:Consolas,monospace;white-space:nowrap;font-size:17px;line-height:1.4;color:#825323;text-align:right;min-width:55px}
+.p11-timer small{display:block;font-family:"Microsoft JhengHei",sans-serif;font-size:10px;color:#726b54}
+.p11-steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));list-style:none;padding:0;margin:10px 0;gap:5px}
+.p11-steps li{border-top:3px solid #dce2d5;padding:5px 0 0;font-size:11px;line-height:1.5;color:#697a6a;text-align:center;white-space:nowrap}
+.p11-steps li[aria-current=step]{border-color:#b87734;color:#754719;font-weight:700}
+.p11-steps li[data-complete=true]{border-color:#94ad8e}
+.p11-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.p11-controls button[data-command=play]{background:#315f51;color:white;border-color:#315f51;min-width:94px}
+.p11-controls button[data-command=play]:hover:not(:disabled),.p11-lesson button[aria-pressed=true]:hover:not(:disabled){background:#244b40;color:#fff}
+.p11-speed-label{font-size:11px;display:flex;align-items:center;gap:5px;color:#647160}
+.p11-controls select{min-width:64px;padding:6px}
+.p11-timecode{margin-left:auto;font-family:Consolas,monospace;font-size:11px;color:#6c7767;font-variant-numeric:tabular-nums}
+.p11-lesson input[type=range]{width:100%;height:24px;min-height:24px;padding:0;border:0;background:transparent;accent-color:#99713c;margin:4px 0 0;cursor:pointer}
+.p11-caution{font-size:11px;line-height:1.7;color:#6a705d;margin:3px 0 0}
+.p11-original{flex:1;min-height:270px;overflow:hidden;position:relative}
+.p11-original img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.p11-lesson.is-original{min-height:290px}.p11-lesson.is-original .p11-animation{display:none}
+.p11-animation{display:flex;flex-direction:column;flex:1;min-height:0}
+@media(max-width:1100px){.p11-lesson{padding:12px;min-height:555px}.p11-status{grid-template-columns:25px minmax(0,1fr);gap:8px}.p11-timer{grid-column:2;display:flex;gap:8px;align-items:center;font-size:15px;text-align:left}.p11-timer small{order:-1}.p11-topview{width:96px}.p11-phase-detail{font-size:12px}}
+@media(max-width:760px){.media-viewport.has-soldering{height:auto;min-height:0;flex:none}.p11-lesson{height:auto;min-height:0;padding:13px 10px}.p11-heading{gap:8px}.p11-heading h2{font-size:19px}.p11-heading button{padding:6px 8px;flex-shrink:0}.p11-eyebrow{font-size:9px;letter-spacing:1px}.p11-lesson button,.p11-lesson select{min-height:42px;font-size:12px}.p11-scene{height:240px;min-height:240px;flex:none;margin-top:4px}.p11-diagram{min-height:240px}.p11-topview{width:88px;top:5px}.p11-topview span{font-size:10px}.p11-status{min-height:126px;padding:10px;grid-template-columns:24px minmax(0,1fr)}.p11-phase-title{font-size:14px}.p11-stage-number{font-size:21px}.p11-phase-detail{font-size:12px;line-height:1.8}.p11-timer{font-size:17px}.p11-steps{gap:3px;margin-top:12px}.p11-controls{gap:6px}.p11-controls button{padding:6px 9px}.p11-controls button[data-command=play]{min-width:88px}.p11-timecode{font-size:10px}.p11-caution{font-size:12px;margin-top:5px}.p11-original{height:250px;flex:none}}
+@media print{.p11-controls,.p11-scenarios,.p11-lesson input[type=range]{display:none}.p11-lesson{min-height:520px}.p11-scene{height:260px;flex:none}.p11-caution{color:#333}}

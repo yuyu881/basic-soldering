@@ -50,7 +50,7 @@ jobs:
               "deployedAtIso": built_at.isoformat(timespec="seconds"),
               "sourceCommit": os.environ.get("GITHUB_SHA", "local-preview"),
               "actionsRunId": os.environ.get("GITHUB_RUN_ID", "local-preview"),
-              "courseVersion": "1.2.1",
+              "courseVersion": json.loads(Path("site/來源與查核.json").read_text(encoding="utf-8"))["courseVersion"],
           }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(f"Pages build time: {display}")
           PY
